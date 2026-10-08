@@ -1,33 +1,18 @@
 extends Node2D
 
+
 enum State {IDLE, CASTING, WAITING, BITTING, REELING, SUCCESS, FAIL}
 var current_state: State = State.IDLE
 
-var catch_count: int =0 #ile ryb
-var indicator_speed: float = 300 #prędkość
-var indicator_direction: int = 1 #strona
-var bob_tween: Tween = null #jaka ryba
-var current_fish: String = " " #nazwa ryby
-var current_fish_index: int = 0 
-var current_fish_weight: float = 0
+#var catch_count: int =0 #ile ryb
+#var indicator_speed: float = 300 #prędkość
+#var indicator_direction: int = 1 #strona
+#var bob_tween: Tween = null #jaka ryba
+#var current_fish: String = " " #nazwa ryby
+#var current_fish_index: int = 0 
+#var current_fish_weight: float = 0
 
-#jakie ryby możemy łowić
-var fish_name: Array[String] = [
-	"Bluegill", "Bass", "Catfish", "Trout", "Pike", "Legendary Carp"
-]
 
-var fish_weights: Array[int] = [
-	60, 20, 10, 7, 2, 1
-] #szansa na złowienie danej ryby, w procentach
-var fish_zone_widths: Array[int] = [
-	130, 100, 80, 65, 50, 35
-] #rozmiar paska łowienia
-var fish_min_weights: Array[float] = [
-	0.2, 1.5, 2.0, 0.5, 5.0, 15.0
-]
-var fish_max_weights: Array[float] = [
-	0.8, 5.0, 8.0, 2.5, 15.0, 40.0
-]
 
 const HOOK_START_Y: float = 223.0
 const HOOK_WATER_Y: float = 430.0
@@ -62,18 +47,18 @@ func _process(delta: float) -> void:
 
 func _move_indicator(delta: float) -> void:
 	var max_x: float = catch_bar.size.x - indicator.size.x
-	indicator.position.x += indicator_speed * indicator_direction * delta
+	indicator.position.x += FishData.indicator_speed * FishData.indicator_direction * delta
 	if indicator.position.x >= max_x:
 		indicator.position.x = max_x
-		indicator_direction = -1
+		FishData.indicator_direction = -1
 	elif indicator.position.x <= 0.0:
 		indicator.position.x = 0.0
-		indicator_direction = 1
+		FishData.indicator_direction = 1
 
 func _reset_indicator() -> void:
 	var max_x: float = catch_bar.size.x - indicator.size.x
 	indicator.position.x = randf_range(0.0, max_x)
-	indicator_direction = 1 if randf() > 0.5 else -1
+	FishData.indicator_direction = 1 if randf() > 0.5 else -1
 
 func _set_state(new_state: State) -> void:
 	current_state = new_state
@@ -92,7 +77,7 @@ func _set_state(new_state: State) -> void:
 		State.REELING:
 			status_label.text = " Stop the bar in the green zone"
 			catch_bar.visible = true
-			target_zone.size.x = fish_zone_widths[current_fish_index]
+			target_zone.size.x = FishData.fish_zone_widths[FishData.current_fish_index]
 			var zone_max_x: float = catch_bar.size.x - target_zone.size.x
 			target_zone.position.x = randf_range(0.0, zone_max_x)
 			_reset_indicator()
@@ -154,15 +139,15 @@ func _on_hook_timer_timeout() -> void:
 	
 func _start_bob() -> void:
 	_stop_bob()
-	bob_tween = create_tween().set_loops()
-	bob_tween.tween_property(hook, "position:y", HOOK_WATER_Y - 12.0, 0.35).set_ease(Tween.EASE_IN_OUT)
-	bob_tween.tween_property(hook, "position:y", HOOK_WATER_Y, 0.35).set_ease(Tween.EASE_IN_OUT)
+	FishData.bob_tween = create_tween().set_loops()
+	FishData.bob_tween.tween_property(hook, "position:y", HOOK_WATER_Y - 12.0, 0.35).set_ease(Tween.EASE_IN_OUT)
+	FishData.bob_tween.tween_property(hook, "position:y", HOOK_WATER_Y, 0.35).set_ease(Tween.EASE_IN_OUT)
 		
 	
 func _stop_bob() -> void:
-	if bob_tween:
-		bob_tween.kill()
-		bob_tween = null
+	if FishData.bob_tween:
+		FishData.bob_tween.kill()
+		FishData.bob_tween = null
 	hook.position.y = HOOK_WATER_Y
 	
 	
@@ -180,20 +165,20 @@ func _attempt_catch() -> void:
 		
 		
 func _success() -> void:
-	catch_count += 1
-	var fish: String = current_fish
-	catch_label.text = "Caught: %d" %catch_count
+	FishData.catch_count += 1
+	var fish: String = FishData.current_fish
+	catch_label.text = "Caught: %d" %FishData.catch_count
 	status_label.text = "Reeling in..."
 	fish_label.text = "Reeling in..."
-	indicator_speed = min(indicator_speed + 20.0, 600.0)
+	FishData.indicator_speed = min(FishData.indicator_speed + 20.0, 600.0)
 	_set_state(State.SUCCESS)
 	_stop_bob()
 	var reel_tween: Tween = create_tween()
 	reel_tween.tween_property(hook, "position:y", HOOK_START_Y, 0.6).set_ease(Tween.EASE_OUT)
 	await reel_tween.finished
 	hook.visible = false
-	fish_label.text = "><)))> %s, %.1f lbs" % [fish, current_fish_weight]
-	status_label.text = "You caught a %.1f lb %s" % [current_fish_weight, fish]
+	fish_label.text = "><)))> %s, %.1f lbs" % [fish, FishData.current_fish_weight]
+	status_label.text = "You caught a %.1f lb %s" % [FishData.current_fish_weight, fish]
 	await get_tree().create_timer(1.5).timeout
 	_set_state(State.IDLE)
 	
@@ -210,19 +195,19 @@ func _fail() -> void:
 	
 func _pick_fish() -> void:
 	var total: int = 0
-	for w: int in fish_weights:
+	for w: int in FishData.fish_weights:
 		total += w
 	var roll: int = randi() % total
 	
 	var cumulative: int = 0
-	for i: int in fish_name.size():
-		cumulative += fish_weights[i]
+	for i: int in FishData.fish_name.size():
+		cumulative += FishData.fish_weights[i]
 		if roll < cumulative:
-			current_fish = fish_name[i]
-			current_fish_index = i
-			current_fish_weight = snappedf(randf_range(fish_min_weights[i], fish_max_weights[i]), 0.1)
+			FishData.current_fish = FishData.fish_name[i]
+			FishData.current_fish_index = i
+			FishData.current_fish_weight = snappedf(randf_range(FishData.fish_min_weights[i], FishData.fish_max_weights[i]), 0.1)
 			return
 	
-	current_fish = fish_name[0]
-	current_fish_index = 0
-	current_fish_weight = snappedf(randf_range(fish_min_weights[0], fish_max_weights[0]), 0.1)
+	FishData.current_fish = FishData.fish_name[0]
+	FishData.current_fish_index = 0
+	FishData.current_fish_weight = snappedf(randf_range(FishData.fish_min_weights[0], FishData.fish_max_weights[0]), 0.1)
