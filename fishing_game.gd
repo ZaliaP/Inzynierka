@@ -1,22 +1,9 @@
 extends Node2D
 
-
+#stany gry
 enum State {IDLE, CASTING, WAITING, BITTING, REELING, SUCCESS, FAIL}
 var current_state: State = State.IDLE
 
-#var catch_count: int =0 #ile ryb
-#var indicator_speed: float = 300 #prędkość
-#var indicator_direction: int = 1 #strona
-#var bob_tween: Tween = null #jaka ryba
-#var current_fish: String = " " #nazwa ryby
-#var current_fish_index: int = 0 
-#var current_fish_weight: float = 0
-
-
-
-const HOOK_START_Y: float = 223.0
-const HOOK_WATER_Y: float = 430.0
-const NO_BITE_CHANCE: float = 0.2
 
 @onready var status_label: Label = $UI/StatusLabel
 @onready var catch_label: Label = $UI/CatchLabel
@@ -29,7 +16,7 @@ const NO_BITE_CHANCE: float = 0.2
 @onready var bite_timer: Timer = $BiteTimer
 @onready var hook_timer: Timer = $HookTimer
 
-
+#logika gry
 func _ready() -> void:
 	catch_bar.visible = false
 	hook.visible = false
@@ -92,7 +79,7 @@ func _set_state(new_state: State) -> void:
 			catch_bar.visible = false
 			
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_accept"):
+	if event.is_action_pressed("akcja"):
 		match current_state:
 			State.IDLE:
 				_cast()
@@ -105,7 +92,7 @@ func _cast() -> void:
 	_set_state(State.CASTING)
 	hook.visible = true
 	var tween: Tween = create_tween()
-	tween.tween_property(hook, "position:y", HOOK_WATER_Y, 0.8).set_ease(Tween.EASE_IN)
+	tween.tween_property(hook, "position:y", FishData.HOOK_WATER_Y, 0.8).set_ease(Tween.EASE_IN)
 	tween.tween_callback(func() -> void:
 		bite_timer.wait_time = randf_range(1.5, 3.5)
 		bite_timer.start()
@@ -118,7 +105,7 @@ func _set_hook() -> void:
 	_set_state(State.REELING)
 	
 func _on_bite_timer_timeout() -> void:
-	if randf() < NO_BITE_CHANCE:
+	if randf() < FishData.NO_BITE_CHANCE:
 		_no_bite()
 		return
 	_set_state(State.BITTING)
@@ -129,7 +116,7 @@ func _no_bite() -> void:
 	status_label.text = "No bites... reeling in"
 	await get_tree().create_timer(1.0).timeout
 	var reel_tween: Tween = create_tween()
-	reel_tween.tween_property(hook, "position:y", HOOK_START_Y, 0.6).set_ease(Tween.EASE_OUT)
+	reel_tween.tween_property(hook, "position:y", FishData.HOOK_START_Y, 0.6).set_ease(Tween.EASE_OUT)
 	await reel_tween.finished
 	hook.visible = false
 	_set_state(State.IDLE)
@@ -140,15 +127,15 @@ func _on_hook_timer_timeout() -> void:
 func _start_bob() -> void:
 	_stop_bob()
 	FishData.bob_tween = create_tween().set_loops()
-	FishData.bob_tween.tween_property(hook, "position:y", HOOK_WATER_Y - 12.0, 0.35).set_ease(Tween.EASE_IN_OUT)
-	FishData.bob_tween.tween_property(hook, "position:y", HOOK_WATER_Y, 0.35).set_ease(Tween.EASE_IN_OUT)
+	FishData.bob_tween.tween_property(hook, "position:y", FishData.HOOK_WATER_Y - 12.0, 0.35).set_ease(Tween.EASE_IN_OUT)
+	FishData.bob_tween.tween_property(hook, "position:y", FishData.HOOK_WATER_Y, 0.35).set_ease(Tween.EASE_IN_OUT)
 		
 	
 func _stop_bob() -> void:
 	if FishData.bob_tween:
 		FishData.bob_tween.kill()
 		FishData.bob_tween = null
-	hook.position.y = HOOK_WATER_Y
+	hook.position.y = FishData.HOOK_WATER_Y
 	
 	
 	
@@ -174,7 +161,7 @@ func _success() -> void:
 	_set_state(State.SUCCESS)
 	_stop_bob()
 	var reel_tween: Tween = create_tween()
-	reel_tween.tween_property(hook, "position:y", HOOK_START_Y, 0.6).set_ease(Tween.EASE_OUT)
+	reel_tween.tween_property(hook, "position:y", FishData.HOOK_START_Y, 0.6).set_ease(Tween.EASE_OUT)
 	await reel_tween.finished
 	hook.visible = false
 	fish_label.text = "><)))> %s, %.1f lbs" % [fish, FishData.current_fish_weight]
@@ -187,7 +174,7 @@ func _fail() -> void:
 	_set_state(State.FAIL)
 	_stop_bob()
 	var reel_tween: Tween = create_tween()
-	reel_tween.tween_property(hook, "position:y", HOOK_START_Y, 0.6).set_ease(Tween.EASE_OUT)
+	reel_tween.tween_property(hook, "position:y", FishData.HOOK_START_Y, 0.6).set_ease(Tween.EASE_OUT)
 	await reel_tween.finished
 	hook.visible = false
 	_set_state(State.IDLE)

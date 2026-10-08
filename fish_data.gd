@@ -1,5 +1,9 @@
 extends Node
 
+const HOOK_START_Y: float = 223.0
+const HOOK_WATER_Y: float = 490.0
+const NO_BITE_CHANCE: float = 0.2
+
 var catch_count: int =0 #ile ryb
 var indicator_speed: float = 300 #prędkość
 var indicator_direction: int = 1 #strona

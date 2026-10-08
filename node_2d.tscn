@@ -1,29 +1,29 @@
-[gd_scene load_steps=2 format=3 uid="uid://cjuseh3vq1kto"]
+[gd_scene load_steps=4 format=3 uid="uid://cjuseh3vq1kto"]
 
 [ext_resource type="Script" uid="uid://phsl350avi17" path="res://fishing_game.gd" id="1_wtcfe"]
+[ext_resource type="Texture2D" uid="uid://s2cdqbejygqw" path="res://art/sunset.png" id="2_epypp"]
+[ext_resource type="Texture2D" uid="uid://ct6y8txs02bvl" path="res://art/water.png" id="3_0hol4"]
 
 [node name="FishingGame" type="Node2D"]
 script = ExtResource("1_wtcfe")
 
 [node name="Gamelayer" type="CanvasLayer" parent="."]
 
-[node name="Background" type="ColorRect" parent="Gamelayer"]
+[node name="Sunset" type="TextureRect" parent="Gamelayer"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.75493276, 0.91838354, 0.9839216, 1)
+texture = ExtResource("2_epypp")
 
-[node name="WaterLine" type="ColorRect" parent="Gamelayer"]
-anchors_preset = 12
-anchor_top = 1.0
+[node name="Water" type="TextureRect" parent="Gamelayer"]
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -236.0
 grow_horizontal = 2
-grow_vertical = 0
-color = Color(0.18431373, 0.53333336, 1, 1)
+grow_vertical = 2
+texture = ExtResource("3_0hol4")
 
 [node name="RodLine" type="Line2D" parent="Gamelayer"]
 points = PackedVector2Array(851, 224, 964, 341)
