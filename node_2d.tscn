@@ -1,8 +1,10 @@
-[gd_scene load_steps=4 format=3 uid="uid://cjuseh3vq1kto"]
+[gd_scene load_steps=6 format=3 uid="uid://cjuseh3vq1kto"]
 
 [ext_resource type="Script" uid="uid://phsl350avi17" path="res://fishing_game.gd" id="1_wtcfe"]
 [ext_resource type="Texture2D" uid="uid://s2cdqbejygqw" path="res://art/sunset.png" id="2_epypp"]
 [ext_resource type="Texture2D" uid="uid://ct6y8txs02bvl" path="res://art/water.png" id="3_0hol4"]
+[ext_resource type="Texture2D" uid="uid://rfexjmunshit" path="res://art/under.png" id="4_kdubu"]
+[ext_resource type="Texture2D" uid="uid://c6p0grdim7isl" path="res://art/progress.png" id="5_d21ai"]
 
 [node name="FishingGame" type="Node2D"]
 script = ExtResource("1_wtcfe")
@@ -55,7 +57,20 @@ offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="Qte" type="TextureProgressBar" parent="Gamelayer/CatchBar"]
+layout_mode = 0
+offset_left = 350.0
+offset_top = -44.0
+offset_right = 414.0
+offset_bottom = 20.0
+scale = Vector2(1.3, 1.3)
+value = 100.0
+fill_mode = 4
+texture_under = ExtResource("4_kdubu")
+texture_progress = ExtResource("5_d21ai")
+
 [node name="Background" type="ColorRect" parent="Gamelayer/CatchBar"]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -65,6 +80,7 @@ grow_vertical = 2
 color = Color(0.70245624, 0.69851136, 0.78482616, 1)
 
 [node name="TargetZone" type="ColorRect" parent="Gamelayer/CatchBar"]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -80,6 +96,7 @@ grow_vertical = 2
 color = Color(0.67663395, 0.42596754, 0.40064082, 1)
 
 [node name="Indicator" type="ColorRect" parent="Gamelayer/CatchBar"]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5

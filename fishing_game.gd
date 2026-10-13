@@ -15,6 +15,10 @@ var current_state: State = State.IDLE
 @onready var target_zone: ColorRect = $Gamelayer/CatchBar/TargetZone
 @onready var bite_timer: Timer = $BiteTimer
 @onready var hook_timer: Timer = $HookTimer
+@onready var quick_time_event: TextureProgressBar = $Gamelayer/CatchBar/Qte
+
+var tween_qte: Tween
+var _active = false
 
 #logika gry
 func _ready() -> void:
@@ -86,7 +90,9 @@ func _input(event: InputEvent) -> void:
 			State.BITTING:
 				_set_hook()
 			State.REELING:
-				_attempt_catch()
+				if event.is_action_pressed("akcja") and _active:
+					_active = false
+					_attempt_catch()
 
 func _cast() -> void:
 	_set_state(State.CASTING)
@@ -103,6 +109,12 @@ func _set_hook() -> void:
 	hook_timer.stop()
 	_pick_fish()
 	_set_state(State.REELING)
+	tween_qte = create_tween()
+	quick_time_event.value = 100.0
+	_active = true
+	tween_qte.tween_property(quick_time_event, "value", 0, 1.0)
+	tween_qte.connect("finished", _fail)
+		
 	
 func _on_bite_timer_timeout() -> void:
 	if randf() < FishData.NO_BITE_CHANCE:
@@ -140,15 +152,22 @@ func _stop_bob() -> void:
 	
 	
 func _attempt_catch() -> void:
-	hook_timer.stop()
-	var ind_left: float = indicator.position.x
-	var ind_right: float = ind_left + indicator.size.x
-	var zone_left: float = target_zone.position.x
-	var zone_right: float = zone_left + target_zone.size.x
-	if ind_left >= zone_left and ind_right <= zone_right:
-		_success()
-	else:
-		_fail()
+	hook_timer.stop()	
+	_active = false
+	tween_qte.kill()
+	_success()
+	
+	#var ind_left: float = indicator.position.x
+	#var ind_right: float = ind_left + indicator.size.x
+	#var zone_left: float = target_zone.position.x
+	#var zone_right: float = zone_left + target_zone.size.x
+	#if ind_left >= zone_left and ind_right <= zone_right:
+			
+	#tween_qte.kill()
+	#if tween_qte.finished:
+		#_fail()
+	#else:
+		#_success()
 		
 		
 func _success() -> void:
@@ -173,6 +192,8 @@ func _success() -> void:
 func _fail() -> void:
 	_set_state(State.FAIL)
 	_stop_bob()
+	_active = false
+	tween_qte.kill()
 	var reel_tween: Tween = create_tween()
 	reel_tween.tween_property(hook, "position:y", FishData.HOOK_START_Y, 0.6).set_ease(Tween.EASE_OUT)
 	await reel_tween.finished
