@@ -20,6 +20,9 @@ var current_state: State = State.IDLE
 var tween_qte: Tween
 var _active = false
 
+func _update_catch_label() -> void:
+	catch_label.text = "Caught: %d" % SaveProgress._all_fish()
+
 #logika gry
 func _ready() -> void:
 	catch_bar.visible = false
@@ -27,6 +30,7 @@ func _ready() -> void:
 	bite_timer.timeout.connect(_on_bite_timer_timeout)
 	hook_timer.timeout.connect(_on_hook_timer_timeout)
 	_set_state(State.IDLE)
+	_update_catch_label()
 
 func _process(delta: float) -> void:
 	if hook.visible:
@@ -171,9 +175,10 @@ func _attempt_catch() -> void:
 		
 		
 func _success() -> void:
-	FishData.catch_count += 1
+	#FishData.catch_count += 1
 	var fish: String = FishData.current_fish
-	catch_label.text = "Caught: %d" %FishData.catch_count
+	#catch_label.text = "Caught: %d" % SaveProgress._all_fish()
+	_update_catch_label()
 	status_label.text = "Reeling in..."
 	fish_label.text = "Reeling in..."
 	FishData.indicator_speed = min(FishData.indicator_speed + 20.0, 600.0)
@@ -185,6 +190,8 @@ func _success() -> void:
 	hook.visible = false
 	fish_label.text = "><)))> %s, %.1f lbs" % [fish, FishData.current_fish_weight]
 	status_label.text = "You caught a %.1f lb %s" % [FishData.current_fish_weight, fish]
+	SaveProgress._add_fish(fish)
+	_update_catch_label()
 	await get_tree().create_timer(1.5).timeout
 	_set_state(State.IDLE)
 	
