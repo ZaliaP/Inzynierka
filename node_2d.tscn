@@ -1,10 +1,28 @@
-[gd_scene load_steps=6 format=3 uid="uid://cjuseh3vq1kto"]
+[gd_scene load_steps=13 format=3 uid="uid://cjuseh3vq1kto"]
 
 [ext_resource type="Script" uid="uid://phsl350avi17" path="res://fishing_game.gd" id="1_wtcfe"]
 [ext_resource type="Texture2D" uid="uid://s2cdqbejygqw" path="res://art/sunset.png" id="2_epypp"]
 [ext_resource type="Texture2D" uid="uid://ct6y8txs02bvl" path="res://art/water.png" id="3_0hol4"]
 [ext_resource type="Texture2D" uid="uid://rfexjmunshit" path="res://art/under.png" id="4_kdubu"]
 [ext_resource type="Texture2D" uid="uid://c6p0grdim7isl" path="res://art/progress.png" id="5_d21ai"]
+[ext_resource type="Script" uid="uid://dnpv5sxcj0cr4" path="res://bestiary.gd" id="6_kdubu"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_q6r6c"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kdubu"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_d21ai"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rj586"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4d7sh"]
+
+[sub_resource type="Theme" id="Theme_ir8iy"]
+VScrollBar/styles/grabber = SubResource("StyleBoxEmpty_q6r6c")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxEmpty_kdubu")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxEmpty_d21ai")
+VScrollBar/styles/scroll = SubResource("StyleBoxEmpty_rj586")
+VScrollBar/styles/scroll_focus = SubResource("StyleBoxEmpty_4d7sh")
 
 [node name="FishingGame" type="Node2D"]
 script = ExtResource("1_wtcfe")
@@ -139,8 +157,73 @@ offset_right = 75.0
 grow_horizontal = 2
 grow_vertical = 0
 
+[node name="OpenBestiary" type="Button" parent="UI"]
+offset_left = 1048.0
+offset_top = 7.0
+offset_right = 1143.0
+offset_bottom = 64.0
+text = "OPEN"
+
 [node name="BiteTimer" type="Timer" parent="."]
 one_shot = true
 
 [node name="HookTimer" type="Timer" parent="."]
 one_shot = true
+
+[node name="Bestiary" type="CanvasLayer" parent="."]
+visible = false
+script = ExtResource("6_kdubu")
+
+[node name="BestriaryBackground" type="ColorRect" parent="Bestiary"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 1.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.37746894, 0.29086247, 0.22545049, 1)
+
+[node name="BestirayLabel" type="Label" parent="Bestiary"]
+anchors_preset = -1
+anchor_right = 0.291
+anchor_bottom = 0.09
+offset_left = 462.0
+offset_top = 21.0
+offset_right = 353.768
+offset_bottom = 21.679996
+theme_override_font_sizes/font_size = 43
+text = "Bestiariusz"
+
+[node name="Scroll" type="ScrollContainer" parent="Bestiary"]
+offset_left = 18.0
+offset_top = 101.0
+offset_right = 1131.0
+offset_bottom = 652.0
+theme = SubResource("Theme_ir8iy")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Bestiary/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ListContainer" type="ColorRect" parent="Bestiary/Scroll/VBoxContainer"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+color = Color(0.16, 0.16, 0.16, 1)
+
+[node name="Label" type="Label" parent="Bestiary/Scroll/VBoxContainer/ListContainer"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 2.0
+offset_right = 490.0
+offset_bottom = 95.0
+theme_override_font_sizes/font_size = 32
+text = "Fish
+"
+
+[node name="ExitButton" type="Button" parent="Bestiary"]
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 99.0
+offset_bottom = 87.0

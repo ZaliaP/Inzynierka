@@ -17,6 +17,9 @@ var current_state: State = State.IDLE
 @onready var hook_timer: Timer = $HookTimer
 @onready var quick_time_event: TextureProgressBar = $Gamelayer/CatchBar/Qte
 
+@onready var button_bestiray: Button = $UI/OpenBestiary
+@onready var bestiary: CanvasLayer = $Bestiary
+
 var tween_qte: Tween
 var _active = false
 
@@ -25,12 +28,20 @@ func _update_catch_label() -> void:
 
 #logika gry
 func _ready() -> void:
+	button_bestiray.pressed.connect(_open_bestiary)
+	
 	catch_bar.visible = false
 	hook.visible = false
 	bite_timer.timeout.connect(_on_bite_timer_timeout)
 	hook_timer.timeout.connect(_on_hook_timer_timeout)
 	_set_state(State.IDLE)
 	_update_catch_label()
+	
+	
+func _open_bestiary() -> void:
+	bestiary._open()
+	print("test")
+	
 
 func _process(delta: float) -> void:
 	if hook.visible:
@@ -86,7 +97,7 @@ func _set_state(new_state: State) -> void:
 			fish_label.text = ">--*"
 			catch_bar.visible = false
 			
-func _input(event: InputEvent) -> void:
+func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("akcja"):
 		match current_state:
 			State.IDLE:

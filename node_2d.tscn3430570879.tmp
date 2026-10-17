@@ -1,0 +1,229 @@
+[gd_scene load_steps=13 format=3 uid="uid://cjuseh3vq1kto"]
+
+[ext_resource type="Script" uid="uid://phsl350avi17" path="res://fishing_game.gd" id="1_wtcfe"]
+[ext_resource type="Texture2D" uid="uid://s2cdqbejygqw" path="res://art/sunset.png" id="2_epypp"]
+[ext_resource type="Texture2D" uid="uid://ct6y8txs02bvl" path="res://art/water.png" id="3_0hol4"]
+[ext_resource type="Texture2D" uid="uid://rfexjmunshit" path="res://art/under.png" id="4_kdubu"]
+[ext_resource type="Texture2D" uid="uid://c6p0grdim7isl" path="res://art/progress.png" id="5_d21ai"]
+[ext_resource type="Script" uid="uid://dnpv5sxcj0cr4" path="res://bestiary.gd" id="6_kdubu"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_q6r6c"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kdubu"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_d21ai"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rj586"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4d7sh"]
+
+[sub_resource type="Theme" id="Theme_ir8iy"]
+VScrollBar/styles/grabber = SubResource("StyleBoxEmpty_q6r6c")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxEmpty_kdubu")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxEmpty_d21ai")
+VScrollBar/styles/scroll = SubResource("StyleBoxEmpty_rj586")
+VScrollBar/styles/scroll_focus = SubResource("StyleBoxEmpty_4d7sh")
+
+[node name="FishingGame" type="Node2D"]
+script = ExtResource("1_wtcfe")
+
+[node name="Gamelayer" type="CanvasLayer" parent="."]
+
+[node name="Sunset" type="TextureRect" parent="Gamelayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_epypp")
+
+[node name="Water" type="TextureRect" parent="Gamelayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_0hol4")
+
+[node name="RodLine" type="Line2D" parent="Gamelayer"]
+points = PackedVector2Array(851, 224, 964, 341)
+default_color = Color(0.27866575, 0.21857822, 0.1468071, 1)
+
+[node name="FishingLine" type="Line2D" parent="Gamelayer"]
+points = PackedVector2Array(847, 223, 847, 233)
+
+[node name="Hook" type="ColorRect" parent="Gamelayer"]
+visible = false
+offset_left = 847.0
+offset_top = 223.0
+offset_right = 857.0
+offset_bottom = 233.0
+color = Color(0.8652615, 0.2496773, 0.35760996, 1)
+
+[node name="CatchBar" type="Control" parent="Gamelayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -20.0
+offset_right = 200.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Qte" type="TextureProgressBar" parent="Gamelayer/CatchBar"]
+layout_mode = 0
+offset_left = 350.0
+offset_top = -44.0
+offset_right = 414.0
+offset_bottom = 20.0
+scale = Vector2(1.3, 1.3)
+value = 100.0
+fill_mode = 4
+texture_under = ExtResource("4_kdubu")
+texture_progress = ExtResource("5_d21ai")
+
+[node name="Background" type="ColorRect" parent="Gamelayer/CatchBar"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.70245624, 0.69851136, 0.78482616, 1)
+
+[node name="TargetZone" type="ColorRect" parent="Gamelayer/CatchBar"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.67663395, 0.42596754, 0.40064082, 1)
+
+[node name="Indicator" type="ColorRect" parent="Gamelayer/CatchBar"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -10.0
+offset_top = -20.0
+offset_right = 10.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="StatusLabel" type="Label" parent="UI"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "Press SPACE to cast"
+
+[node name="CatchLabel" type="Label" parent="UI"]
+offset_right = 150.0
+offset_bottom = 23.0
+text = "Caught: 0"
+
+[node name="FishLabel" type="Label" parent="UI"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -75.0
+offset_top = -23.0
+offset_right = 75.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="OpenBestiary" type="Button" parent="UI"]
+offset_left = 1048.0
+offset_top = 7.0
+offset_right = 1143.0
+offset_bottom = 64.0
+text = "OPEN"
+
+[node name="BiteTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="HookTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="Bestiary" type="CanvasLayer" parent="."]
+visible = false
+script = ExtResource("6_kdubu")
+
+[node name="BestriaryBackground" type="ColorRect" parent="Bestiary"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 1.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.37746894, 0.29086247, 0.22545049, 1)
+
+[node name="BestirayLabel" type="Label" parent="Bestiary"]
+anchors_preset = -1
+anchor_right = 0.291
+anchor_bottom = 0.09
+offset_left = 462.0
+offset_top = 21.0
+offset_right = 353.768
+offset_bottom = 21.679996
+theme_override_font_sizes/font_size = 43
+text = "Bestiariusz"
+
+[node name="ExitButton" type="Button" parent="Bestiary"]
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 99.0
+offset_bottom = 87.0
+
+[node name="Scroll" type="ScrollContainer" parent="Bestiary"]
+offset_left = 18.0
+offset_top = 101.0
+offset_right = 1131.0
+offset_bottom = 652.0
+theme = SubResource("Theme_ir8iy")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Bestiary/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ListContainer" type="ColorRect" parent="Bestiary/Scroll/VBoxContainer"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+color = Color(0.16, 0.16, 0.16, 1)
+
+[node name="Label" type="Label" parent="Bestiary/Scroll/VBoxContainer/ListContainer"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 2.0
+offset_right = 490.0
+offset_bottom = 95.0
+theme_override_font_sizes/font_size = 32
+text = "Fish
+"
