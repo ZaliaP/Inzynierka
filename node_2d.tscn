@@ -213,6 +213,7 @@ size_flags_vertical = 3
 [node name="BluegillLabel" type="ColorRect" parent="Bestiary/Scroll/BestiaryContainer"]
 custom_minimum_size = Vector2(0, 130)
 layout_mode = 2
+mouse_filter = 1
 color = Color(0.16, 0.16, 0.16, 1)
 
 [node name="FishTexture" type="TextureRect" parent="Bestiary/Scroll/BestiaryContainer/BluegillLabel"]
@@ -294,6 +295,7 @@ text = "0"
 [node name="BassLabel" type="ColorRect" parent="Bestiary/Scroll/BestiaryContainer"]
 custom_minimum_size = Vector2(0, 130)
 layout_mode = 2
+mouse_filter = 1
 color = Color(0.16, 0.16, 0.16, 1)
 
 [node name="FishTexture" type="TextureRect" parent="Bestiary/Scroll/BestiaryContainer/BassLabel"]
@@ -375,6 +377,7 @@ text = "0"
 [node name="CatfishLabel" type="ColorRect" parent="Bestiary/Scroll/BestiaryContainer"]
 custom_minimum_size = Vector2(0, 130)
 layout_mode = 2
+mouse_filter = 1
 color = Color(0.16, 0.16, 0.16, 1)
 
 [node name="FishTexture" type="TextureRect" parent="Bestiary/Scroll/BestiaryContainer/CatfishLabel"]
@@ -456,6 +459,7 @@ text = "0"
 [node name="TroutLabel" type="ColorRect" parent="Bestiary/Scroll/BestiaryContainer"]
 custom_minimum_size = Vector2(0, 130)
 layout_mode = 2
+mouse_filter = 1
 color = Color(0.16, 0.16, 0.16, 1)
 
 [node name="FishTexture" type="TextureRect" parent="Bestiary/Scroll/BestiaryContainer/TroutLabel"]
@@ -537,6 +541,7 @@ text = "0"
 [node name="PikeLabel" type="ColorRect" parent="Bestiary/Scroll/BestiaryContainer"]
 custom_minimum_size = Vector2(0, 130)
 layout_mode = 2
+mouse_filter = 1
 color = Color(0.16, 0.16, 0.16, 1)
 
 [node name="FishTexture" type="TextureRect" parent="Bestiary/Scroll/BestiaryContainer/PikeLabel"]
@@ -618,6 +623,7 @@ text = "0"
 [node name="LegendaryCarpLabel" type="ColorRect" parent="Bestiary/Scroll/BestiaryContainer"]
 custom_minimum_size = Vector2(0, 130)
 layout_mode = 2
+mouse_filter = 1
 color = Color(0.16, 0.16, 0.16, 1)
 
 [node name="FishTexture" type="TextureRect" parent="Bestiary/Scroll/BestiaryContainer/LegendaryCarpLabel"]
