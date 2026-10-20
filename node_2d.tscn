@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://cjuseh3vq1kto"]
+[gd_scene load_steps=15 format=3 uid="uid://cjuseh3vq1kto"]
 
 [ext_resource type="Script" uid="uid://phsl350avi17" path="res://fishing_game.gd" id="1_wtcfe"]
 [ext_resource type="Texture2D" uid="uid://s2cdqbejygqw" path="res://art/sunset.png" id="2_epypp"]
@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://rfexjmunshit" path="res://art/under.png" id="4_kdubu"]
 [ext_resource type="Texture2D" uid="uid://c6p0grdim7isl" path="res://art/progress.png" id="5_d21ai"]
 [ext_resource type="Script" uid="uid://dnpv5sxcj0cr4" path="res://bestiary.gd" id="6_kdubu"]
+[ext_resource type="FontFile" uid="uid://c48u36iqegbmx" path="res://art/PeaberryBase.ttf" id="7_d21ai"]
+[ext_resource type="Texture2D" uid="uid://dauxay6h57y5s" path="res://art/bluegill.png" id="7_rj586"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_q6r6c"]
 
@@ -192,6 +194,7 @@ offset_left = 462.0
 offset_top = 21.0
 offset_right = 353.768
 offset_bottom = 21.679996
+theme_override_fonts/font = ExtResource("7_d21ai")
 theme_override_font_sizes/font_size = 43
 text = "Bestiariusz"
 
@@ -202,28 +205,498 @@ offset_right = 1131.0
 offset_bottom = 652.0
 theme = SubResource("Theme_ir8iy")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Bestiary/Scroll"]
+[node name="BestiaryContainer" type="VBoxContainer" parent="Bestiary/Scroll"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="ListContainer" type="ColorRect" parent="Bestiary/Scroll/VBoxContainer"]
-custom_minimum_size = Vector2(0, 50)
+[node name="BluegillLabel" type="ColorRect" parent="Bestiary/Scroll/BestiaryContainer"]
+custom_minimum_size = Vector2(0, 130)
 layout_mode = 2
 color = Color(0.16, 0.16, 0.16, 1)
 
-[node name="Label" type="Label" parent="Bestiary/Scroll/VBoxContainer/ListContainer"]
+[node name="FishTexture" type="TextureRect" parent="Bestiary/Scroll/BestiaryContainer/BluegillLabel"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 42.0
+offset_top = 2.0
+offset_right = 176.0
+offset_bottom = 128.0
+texture = ExtResource("7_rj586")
+
+[node name="NameLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/BluegillLabel"]
+layout_mode = 0
+offset_left = 251.0
+offset_top = 13.0
+offset_right = 393.0
+offset_bottom = 59.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Nazwa:"
+
+[node name="FishNameLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/BluegillLabel/NameLabel"]
 layout_mode = 0
 offset_left = 30.0
-offset_top = 2.0
-offset_right = 490.0
-offset_bottom = 95.0
+offset_top = 50.0
+offset_right = 172.0
+offset_bottom = 143.0
+theme_override_fonts/font = ExtResource("7_d21ai")
 theme_override_font_sizes/font_size = 32
-text = "Fish
+text = "???
 "
 
+[node name="RarityLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/BluegillLabel"]
+layout_mode = 0
+offset_left = 499.0
+offset_top = 13.0
+offset_right = 745.0
+offset_bottom = 115.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Występowanie:
+
+"
+clip_text = true
+
+[node name="FishRarityLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/BluegillLabel/RarityLabel"]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 50.0
+offset_right = 280.0
+offset_bottom = 152.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Pospolite
+"
+clip_text = true
+
+[node name="CaughtLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/BluegillLabel"]
+layout_mode = 0
+offset_left = 821.0
+offset_top = 18.0
+offset_right = 1049.0
+offset_bottom = 111.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Złownionych:
+"
+
+[node name="FishCaughtLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/BluegillLabel/CaughtLabel"]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 53.0
+offset_right = 120.0
+offset_bottom = 120.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "0"
+
+[node name="BassLabel" type="ColorRect" parent="Bestiary/Scroll/BestiaryContainer"]
+custom_minimum_size = Vector2(0, 130)
+layout_mode = 2
+color = Color(0.16, 0.16, 0.16, 1)
+
+[node name="FishTexture" type="TextureRect" parent="Bestiary/Scroll/BestiaryContainer/BassLabel"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 42.0
+offset_top = 2.0
+offset_right = 176.0
+offset_bottom = 128.0
+texture = ExtResource("7_rj586")
+
+[node name="NameLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/BassLabel"]
+layout_mode = 0
+offset_left = 251.0
+offset_top = 13.0
+offset_right = 393.0
+offset_bottom = 59.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Nazwa:"
+
+[node name="FishNameLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/BassLabel/NameLabel"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 50.0
+offset_right = 172.0
+offset_bottom = 143.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "???
+"
+
+[node name="RarityLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/BassLabel"]
+layout_mode = 0
+offset_left = 499.0
+offset_top = 13.0
+offset_right = 745.0
+offset_bottom = 115.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Występowanie:
+
+"
+clip_text = true
+
+[node name="FishRarityLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/BassLabel/RarityLabel"]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 50.0
+offset_right = 280.0
+offset_bottom = 152.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Rzadkie
+"
+clip_text = true
+
+[node name="CaughtLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/BassLabel"]
+layout_mode = 0
+offset_left = 821.0
+offset_top = 18.0
+offset_right = 1049.0
+offset_bottom = 111.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Złownionych:
+"
+
+[node name="FishCaughtLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/BassLabel/CaughtLabel"]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 53.0
+offset_right = 120.0
+offset_bottom = 120.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "0"
+
+[node name="CatfishLabel" type="ColorRect" parent="Bestiary/Scroll/BestiaryContainer"]
+custom_minimum_size = Vector2(0, 130)
+layout_mode = 2
+color = Color(0.16, 0.16, 0.16, 1)
+
+[node name="FishTexture" type="TextureRect" parent="Bestiary/Scroll/BestiaryContainer/CatfishLabel"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 42.0
+offset_top = 2.0
+offset_right = 176.0
+offset_bottom = 128.0
+texture = ExtResource("7_rj586")
+
+[node name="NameLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/CatfishLabel"]
+layout_mode = 0
+offset_left = 251.0
+offset_top = 13.0
+offset_right = 393.0
+offset_bottom = 59.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Nazwa:"
+
+[node name="FishNameLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/CatfishLabel/NameLabel"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 50.0
+offset_right = 172.0
+offset_bottom = 143.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "???
+"
+
+[node name="RarityLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/CatfishLabel"]
+layout_mode = 0
+offset_left = 499.0
+offset_top = 13.0
+offset_right = 745.0
+offset_bottom = 115.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Występowanie:
+
+"
+clip_text = true
+
+[node name="FishRarityLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/CatfishLabel/RarityLabel"]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 50.0
+offset_right = 280.0
+offset_bottom = 152.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Rzadkie
+"
+clip_text = true
+
+[node name="CaughtLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/CatfishLabel"]
+layout_mode = 0
+offset_left = 821.0
+offset_top = 18.0
+offset_right = 1049.0
+offset_bottom = 111.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Złownionych:
+"
+
+[node name="FishCaughtLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/CatfishLabel/CaughtLabel"]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 53.0
+offset_right = 120.0
+offset_bottom = 120.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "0"
+
+[node name="TroutLabel" type="ColorRect" parent="Bestiary/Scroll/BestiaryContainer"]
+custom_minimum_size = Vector2(0, 130)
+layout_mode = 2
+color = Color(0.16, 0.16, 0.16, 1)
+
+[node name="FishTexture" type="TextureRect" parent="Bestiary/Scroll/BestiaryContainer/TroutLabel"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 42.0
+offset_top = 2.0
+offset_right = 176.0
+offset_bottom = 128.0
+texture = ExtResource("7_rj586")
+
+[node name="NameLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/TroutLabel"]
+layout_mode = 0
+offset_left = 251.0
+offset_top = 13.0
+offset_right = 393.0
+offset_bottom = 59.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Nazwa:"
+
+[node name="FishNameLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/TroutLabel/NameLabel"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 50.0
+offset_right = 172.0
+offset_bottom = 143.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "???
+"
+
+[node name="RarityLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/TroutLabel"]
+layout_mode = 0
+offset_left = 499.0
+offset_top = 13.0
+offset_right = 745.0
+offset_bottom = 115.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Występowanie:
+
+"
+clip_text = true
+
+[node name="FishRarityLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/TroutLabel/RarityLabel"]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 50.0
+offset_right = 280.0
+offset_bottom = 152.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Wyjątkowe
+"
+clip_text = true
+
+[node name="CaughtLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/TroutLabel"]
+layout_mode = 0
+offset_left = 821.0
+offset_top = 18.0
+offset_right = 1049.0
+offset_bottom = 111.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Złownionych:
+"
+
+[node name="FishCaughtLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/TroutLabel/CaughtLabel"]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 53.0
+offset_right = 120.0
+offset_bottom = 120.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "0"
+
+[node name="PikeLabel" type="ColorRect" parent="Bestiary/Scroll/BestiaryContainer"]
+custom_minimum_size = Vector2(0, 130)
+layout_mode = 2
+color = Color(0.16, 0.16, 0.16, 1)
+
+[node name="FishTexture" type="TextureRect" parent="Bestiary/Scroll/BestiaryContainer/PikeLabel"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 42.0
+offset_top = 2.0
+offset_right = 176.0
+offset_bottom = 128.0
+texture = ExtResource("7_rj586")
+
+[node name="NameLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/PikeLabel"]
+layout_mode = 0
+offset_left = 251.0
+offset_top = 13.0
+offset_right = 393.0
+offset_bottom = 59.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Nazwa:"
+
+[node name="FishNameLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/PikeLabel/NameLabel"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 50.0
+offset_right = 172.0
+offset_bottom = 143.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "???
+"
+
+[node name="RarityLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/PikeLabel"]
+layout_mode = 0
+offset_left = 499.0
+offset_top = 13.0
+offset_right = 745.0
+offset_bottom = 115.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Występowanie:
+
+"
+clip_text = true
+
+[node name="FishRarityLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/PikeLabel/RarityLabel"]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 50.0
+offset_right = 280.0
+offset_bottom = 152.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Wyjątkowe
+"
+clip_text = true
+
+[node name="CaughtLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/PikeLabel"]
+layout_mode = 0
+offset_left = 821.0
+offset_top = 18.0
+offset_right = 1049.0
+offset_bottom = 111.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Złownionych:
+"
+
+[node name="FishCaughtLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/PikeLabel/CaughtLabel"]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 53.0
+offset_right = 120.0
+offset_bottom = 120.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "0"
+
+[node name="LegendaryCarpLabel" type="ColorRect" parent="Bestiary/Scroll/BestiaryContainer"]
+custom_minimum_size = Vector2(0, 130)
+layout_mode = 2
+color = Color(0.16, 0.16, 0.16, 1)
+
+[node name="FishTexture" type="TextureRect" parent="Bestiary/Scroll/BestiaryContainer/LegendaryCarpLabel"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 42.0
+offset_top = 2.0
+offset_right = 176.0
+offset_bottom = 128.0
+texture = ExtResource("7_rj586")
+
+[node name="NameLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/LegendaryCarpLabel"]
+layout_mode = 0
+offset_left = 251.0
+offset_top = 13.0
+offset_right = 393.0
+offset_bottom = 59.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Nazwa:"
+
+[node name="FishNameLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/LegendaryCarpLabel/NameLabel"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 50.0
+offset_right = 172.0
+offset_bottom = 143.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "???
+"
+
+[node name="RarityLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/LegendaryCarpLabel"]
+layout_mode = 0
+offset_left = 499.0
+offset_top = 13.0
+offset_right = 745.0
+offset_bottom = 115.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Występowanie:
+
+"
+clip_text = true
+
+[node name="FishRarityLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/LegendaryCarpLabel/RarityLabel"]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 50.0
+offset_right = 280.0
+offset_bottom = 152.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Legendarne"
+clip_text = true
+
+[node name="CaughtLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/LegendaryCarpLabel"]
+layout_mode = 0
+offset_left = 821.0
+offset_top = 18.0
+offset_right = 1049.0
+offset_bottom = 111.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Złownionych:
+"
+
+[node name="FishCaughtLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/LegendaryCarpLabel/CaughtLabel"]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 53.0
+offset_right = 120.0
+offset_bottom = 120.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "0"
+
 [node name="ExitButton" type="Button" parent="Bestiary"]
-offset_left = 5.0
-offset_top = 5.0
-offset_right = 99.0
-offset_bottom = 87.0
+offset_left = 1035.0
+offset_top = 9.0
+offset_right = 1129.0
+offset_bottom = 91.0

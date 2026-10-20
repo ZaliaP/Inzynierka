@@ -16,8 +16,22 @@ func _close() -> void:
 
 func _on_visibility_changed() -> void:
 	if not visible:
-		return   # to było zamknięcie, nic nie odświeżamy
-	_refresh_list()
+		return 
+	_refresh_bestiary()
 
-func _refresh_list() -> void:
-	print("odświeżam listę")
+func _refresh_bestiary() -> void:
+	for i in range(FishData.fish_name.size()):
+		var proper_fish = $Scroll/BestiaryContainer.get_children()
+		var pro_fish = proper_fish[i]    
+		
+		if SaveProgress.fish.get(FishData.fish_name[i], 0) > 0:
+			pro_fish.get_node("FishTexture").modulate.v = 1
+			#bluegill_texture.modulate.v = 1
+			#bluegill_name_label.text = FishData.fish_name[i]
+			pro_fish.get_node("NameLabel/FishNameLabel").text = FishData.fish_name[i]
+			
+			var count = str(int(SaveProgress.fish.get(FishData.fish_name[i], 0))) 
+			pro_fish.get_node("CaughtLabel/FishCaughtLabel").text = count
+			#bluegill_caught_count.text = count
+			
+	

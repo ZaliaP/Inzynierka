@@ -201,6 +201,10 @@ func _success() -> void:
 	hook.visible = false
 	fish_label.text = "><)))> %s, %.1f lbs" % [fish, FishData.current_fish_weight]
 	status_label.text = "You caught a %.1f lb %s" % [FishData.current_fish_weight, fish]
+	
+	var i = FishData.fish_name.find(FishData.current_fish, 0)
+	FishData.caught_count[i] += 1
+	
 	SaveProgress._add_fish(fish)
 	_update_catch_label()
 	await get_tree().create_timer(1.5).timeout
