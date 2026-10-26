@@ -126,7 +126,7 @@ func _set_hook() -> void:
 	tween_qte = create_tween()
 	quick_time_event.value = 100.0
 	_active = true
-	tween_qte.tween_property(quick_time_event, "value", 0, 1.0)
+	tween_qte.tween_property(quick_time_event, "value", 0, FishData.current_fish_time)
 	tween_qte.connect("finished", _fail)
 		
 	
@@ -176,7 +176,7 @@ func _success() -> void:
 	var fish: String = FishData.current_fish
 	_update_catch_label()
 	status_label.text = "Reeling in..."
-	fish_label.text = "Reeling in..."
+	#fish_label.text = "Reeling in..."
 	FishData.indicator_speed = min(FishData.indicator_speed + 20.0, 600.0)
 	_set_state(State.SUCCESS)
 	_stop_bob()
@@ -191,7 +191,7 @@ func _success() -> void:
 	
 	SaveProgress._add_fish(fish)
 	_update_catch_label()
-	await get_tree().create_timer(1.5).timeout
+	await get_tree().create_timer(1.0).timeout
 	_set_state(State.IDLE)
 	
 	
@@ -220,8 +220,10 @@ func _pick_fish() -> void:
 			FishData.current_fish = FishData.fish_name[i]
 			FishData.current_fish_index = i
 			FishData.current_fish_weight = snappedf(randf_range(FishData.fish_min_weights[i], FishData.fish_max_weights[i]), 0.1)
+			FishData.current_fish_time = randf_range(FishData.fishing_time_min[i], FishData.fishing_time_max[i])
 			return
 	
 	FishData.current_fish = FishData.fish_name[0]
 	FishData.current_fish_index = 0
 	FishData.current_fish_weight = snappedf(randf_range(FishData.fish_min_weights[0], FishData.fish_max_weights[0]), 0.1)
+	FishData.current_fish_time = randf_range(FishData.fishing_time_min[0], FishData.fishing_time_max[0])
