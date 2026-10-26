@@ -40,7 +40,6 @@ func _ready() -> void:
 	
 func _open_bestiary() -> void:
 	bestiary._open()
-	print("test")
 	
 
 func _process(delta: float) -> void:
@@ -70,7 +69,7 @@ func _set_state(new_state: State) -> void:
 	current_state = new_state
 	match new_state: 
 		State.IDLE:
-			status_label.text = "Press SPACE to cast"
+			status_label.text = "Kliknij, aby zacząć łowić"
 			fish_label.text = ""
 			catch_bar.visible = false
 		State.CASTING:
@@ -171,24 +170,10 @@ func _attempt_catch() -> void:
 	_active = false
 	tween_qte.kill()
 	_success()
-	
-	#var ind_left: float = indicator.position.x
-	#var ind_right: float = ind_left + indicator.size.x
-	#var zone_left: float = target_zone.position.x
-	#var zone_right: float = zone_left + target_zone.size.x
-	#if ind_left >= zone_left and ind_right <= zone_right:
-			
-	#tween_qte.kill()
-	#if tween_qte.finished:
-		#_fail()
-	#else:
-		#_success()
 		
 		
 func _success() -> void:
-	#FishData.catch_count += 1
 	var fish: String = FishData.current_fish
-	#catch_label.text = "Caught: %d" % SaveProgress._all_fish()
 	_update_catch_label()
 	status_label.text = "Reeling in..."
 	fish_label.text = "Reeling in..."
@@ -199,7 +184,6 @@ func _success() -> void:
 	reel_tween.tween_property(hook, "position:y", FishData.HOOK_START_Y, 0.6).set_ease(Tween.EASE_OUT)
 	await reel_tween.finished
 	hook.visible = false
-	fish_label.text = "><)))> %s, %.1f lbs" % [fish, FishData.current_fish_weight]
 	status_label.text = "You caught a %.1f lb %s" % [FishData.current_fish_weight, fish]
 	
 	var i = FishData.fish_name.find(FishData.current_fish, 0)

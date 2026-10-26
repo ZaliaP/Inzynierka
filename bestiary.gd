@@ -7,11 +7,9 @@ func _ready() -> void:
 
 func _open() -> void:
 	visible = true
-	print(visible)
 	
 func _close() -> void:
 	visible = false
-	print(visible)
 
 
 func _on_visibility_changed() -> void:
