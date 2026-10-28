@@ -12,6 +12,7 @@ var current_fish: String = " " #nazwa ryby
 var current_fish_index: int = 0 
 var current_fish_weight: float = 0
 var current_fish_time: float = 0
+var current_fish_rep: int = 0
 
 #jakie ryby możemy łowić
 var fish_name: Array[String] = [
@@ -27,3 +28,5 @@ var fish_max_weights: Array[float] = [0.8, 5.0, 8.0, 2.5, 15.0, 40.0]
 
 var fishing_time_min: Array[float] = [1.5, 1.3, 1.0, 0.7, 0.5, 0.35]
 var fishing_time_max: Array[float] = [2.0, 1.5, 1.2, 1.0, 0.8, 0.5]
+var fish_rep_min: Array[int] = [1, 1, 1, 1, 1, 1]
+var fish_rep_max: Array[int] = [3, 3, 2, 2, 2, 1]

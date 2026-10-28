@@ -22,9 +22,10 @@ var current_state: State = State.IDLE
 
 var tween_qte: Tween
 var _active = false
+var rep
 
 func _update_catch_label() -> void:
-	catch_label.text = "Caught: %d" % SaveProgress._all_fish()
+	catch_label.text = "%d" % SaveProgress._all_fish()
 
 #logika gry
 func _ready() -> void:
@@ -60,10 +61,12 @@ func _move_indicator(delta: float) -> void:
 		indicator.position.x = 0.0
 		FishData.indicator_direction = 1
 
+
 func _reset_indicator() -> void:
 	var max_x: float = catch_bar.size.x - indicator.size.x
 	indicator.position.x = randf_range(0.0, max_x)
 	FishData.indicator_direction = 1 if randf() > 0.5 else -1
+
 
 func _set_state(new_state: State) -> void:
 	current_state = new_state
@@ -96,6 +99,7 @@ func _set_state(new_state: State) -> void:
 			fish_label.text = ">--*"
 			catch_bar.visible = false
 			
+			
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("akcja"):
 		match current_state:
@@ -108,6 +112,7 @@ func _unhandled_input(event: InputEvent) -> void:
 					_active = false
 					_attempt_catch()
 
+
 func _cast() -> void:
 	_set_state(State.CASTING)
 	hook.visible = true
@@ -116,13 +121,20 @@ func _cast() -> void:
 	tween.tween_callback(func() -> void:
 		bite_timer.wait_time = randf_range(1.5, 3.5)
 		bite_timer.start()
-		_set_state(State.WAITING)
-	)
+		_set_state(State.WAITING))
+	
 
 func _set_hook() -> void:
 	hook_timer.stop()
 	_pick_fish()
 	_set_state(State.REELING)
+	
+	rep = FishData.current_fish_rep
+	_fishing_remaining_rep()
+	
+	
+	
+func _fishing_remaining_rep() -> void:
 	tween_qte = create_tween()
 	quick_time_event.value = 100.0
 	_active = true
@@ -138,6 +150,7 @@ func _on_bite_timer_timeout() -> void:
 	hook_timer.wait_time = randf_range(1.5, 2.5)
 	hook_timer.start()
 	
+	
 func _no_bite() -> void:
 	status_label.text = "No bites... reeling in"
 	await get_tree().create_timer(1.0).timeout
@@ -150,27 +163,32 @@ func _no_bite() -> void:
 func _on_hook_timer_timeout() -> void:
 	_fail()
 	
+	
 func _start_bob() -> void:
 	_stop_bob()
 	FishData.bob_tween = create_tween().set_loops()
 	FishData.bob_tween.tween_property(hook, "position:y", FishData.HOOK_WATER_Y - 12.0, 0.35).set_ease(Tween.EASE_IN_OUT)
 	FishData.bob_tween.tween_property(hook, "position:y", FishData.HOOK_WATER_Y, 0.35).set_ease(Tween.EASE_IN_OUT)
 		
-	
+		
 func _stop_bob() -> void:
 	if FishData.bob_tween:
 		FishData.bob_tween.kill()
 		FishData.bob_tween = null
 	hook.position.y = FishData.HOOK_WATER_Y
-	
-	
-	
+		
+		
 func _attempt_catch() -> void:
 	hook_timer.stop()	
 	_active = false
 	tween_qte.kill()
-	_success()
-		
+	rep -= 1
+	
+	if rep == 0:
+		_success()
+	else:
+		await get_tree().create_timer(0.2).timeout
+		_fishing_remaining_rep()
 		
 func _success() -> void:
 	var fish: String = FishData.current_fish
@@ -199,7 +217,7 @@ func _fail() -> void:
 	_set_state(State.FAIL)
 	_stop_bob()
 	_active = false
-	tween_qte.kill()
+	#tween_qte.kill()
 	var reel_tween: Tween = create_tween()
 	reel_tween.tween_property(hook, "position:y", FishData.HOOK_START_Y, 0.6).set_ease(Tween.EASE_OUT)
 	await reel_tween.finished
@@ -221,9 +239,11 @@ func _pick_fish() -> void:
 			FishData.current_fish_index = i
 			FishData.current_fish_weight = snappedf(randf_range(FishData.fish_min_weights[i], FishData.fish_max_weights[i]), 0.1)
 			FishData.current_fish_time = randf_range(FishData.fishing_time_min[i], FishData.fishing_time_max[i])
+			FishData.current_fish_rep = randi_range(FishData.fish_rep_min[i], FishData.fish_rep_max[i])
 			return
 	
 	FishData.current_fish = FishData.fish_name[0]
 	FishData.current_fish_index = 0
 	FishData.current_fish_weight = snappedf(randf_range(FishData.fish_min_weights[0], FishData.fish_max_weights[0]), 0.1)
 	FishData.current_fish_time = randf_range(FishData.fishing_time_min[0], FishData.fishing_time_max[0])
+	FishData.current_fish_rep = randi_range(FishData.fish_rep_min[0], FishData.fish_rep_max[0])
