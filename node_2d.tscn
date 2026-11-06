@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://cjuseh3vq1kto"]
+[gd_scene load_steps=20 format=3 uid="uid://cjuseh3vq1kto"]
 
 [ext_resource type="Script" uid="uid://phsl350avi17" path="res://fishing_game.gd" id="1_wtcfe"]
 [ext_resource type="Texture2D" uid="uid://s2cdqbejygqw" path="res://art/sunset.png" id="2_epypp"]
@@ -11,6 +11,8 @@
 [ext_resource type="Texture2D" uid="uid://dauxay6h57y5s" path="res://art/bluegill.png" id="7_rj586"]
 [ext_resource type="Texture2D" uid="uid://c2w6s7tm7imum" path="res://art/sardynki.png" id="8_4d7sh"]
 [ext_resource type="Texture2D" uid="uid://bk507qy2kqxg" path="res://art/sum.png" id="10_ir8iy"]
+[ext_resource type="Texture2D" uid="uid://dmwe1f4whwe5w" path="res://art/bielona.png" id="10_x0ka3"]
+[ext_resource type="Texture2D" uid="uid://uct6qq8e0mh2" path="res://art/carp.png" id="12_0h7mo"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_q6r6c"]
 
@@ -68,6 +70,7 @@ default_color = Color(0.27866575, 0.21857822, 0.1468071, 1)
 
 [node name="FishingLine" type="Line2D" parent="Gamelayer"]
 points = PackedVector2Array(600, 223, 600, 233)
+width = 8.0
 
 [node name="Hook" type="ColorRect" parent="Gamelayer"]
 visible = false
@@ -170,15 +173,16 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -373.0
+offset_left = -403.0
 offset_top = 67.0
-offset_right = -360.0
+offset_right = -358.0
 offset_bottom = 87.0
 grow_horizontal = 0
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("7_d21ai")
 theme_override_font_sizes/font_size = 20
 text = "0"
+horizontal_alignment = 1
 
 [node name="FishLabel" type="Label" parent="UI"]
 anchors_preset = 7
@@ -328,13 +332,13 @@ theme_override_fonts/font = ExtResource("7_d21ai")
 theme_override_font_sizes/font_size = 32
 text = "0"
 
-[node name="BassLabel" type="ColorRect" parent="Bestiary/Scroll/BestiaryContainer"]
+[node name="BielonaLabel" type="ColorRect" parent="Bestiary/Scroll/BestiaryContainer"]
 custom_minimum_size = Vector2(0, 130)
 layout_mode = 2
 mouse_filter = 1
 color = Color(0.16, 0.16, 0.16, 1)
 
-[node name="FishTexture" type="TextureRect" parent="Bestiary/Scroll/BestiaryContainer/BassLabel"]
+[node name="FishTexture" type="TextureRect" parent="Bestiary/Scroll/BestiaryContainer/BielonaLabel"]
 modulate = Color(0, 0, 0, 1)
 texture_filter = 1
 layout_mode = 0
@@ -342,9 +346,9 @@ offset_left = 42.0
 offset_top = 2.0
 offset_right = 176.0
 offset_bottom = 128.0
-texture = ExtResource("7_rj586")
+texture = ExtResource("10_x0ka3")
 
-[node name="NameLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/BassLabel"]
+[node name="NameLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/BielonaLabel"]
 layout_mode = 0
 offset_left = 251.0
 offset_top = 13.0
@@ -354,7 +358,7 @@ theme_override_fonts/font = ExtResource("7_d21ai")
 theme_override_font_sizes/font_size = 32
 text = "Nazwa:"
 
-[node name="FishNameLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/BassLabel/NameLabel"]
+[node name="FishNameLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/BielonaLabel/NameLabel"]
 layout_mode = 0
 offset_left = 30.0
 offset_top = 50.0
@@ -365,7 +369,7 @@ theme_override_font_sizes/font_size = 32
 text = "???
 "
 
-[node name="RarityLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/BassLabel"]
+[node name="RarityLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/BielonaLabel"]
 layout_mode = 0
 offset_left = 499.0
 offset_top = 13.0
@@ -378,7 +382,7 @@ text = "Występowanie:
 "
 clip_text = true
 
-[node name="FishRarityLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/BassLabel/RarityLabel"]
+[node name="FishRarityLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/BielonaLabel/RarityLabel"]
 layout_mode = 0
 offset_left = 34.0
 offset_top = 50.0
@@ -390,7 +394,7 @@ text = "Rzadkie
 "
 clip_text = true
 
-[node name="CaughtLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/BassLabel"]
+[node name="CaughtLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/BielonaLabel"]
 layout_mode = 0
 offset_left = 821.0
 offset_top = 18.0
@@ -401,7 +405,7 @@ theme_override_font_sizes/font_size = 32
 text = "Złownionych:
 "
 
-[node name="FishCaughtLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/BassLabel/CaughtLabel"]
+[node name="FishCaughtLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/BielonaLabel/CaughtLabel"]
 layout_mode = 0
 offset_left = 88.0
 offset_top = 53.0
@@ -494,22 +498,22 @@ theme_override_fonts/font = ExtResource("7_d21ai")
 theme_override_font_sizes/font_size = 32
 text = "0"
 
-[node name="TroutLabel" type="ColorRect" parent="Bestiary/Scroll/BestiaryContainer"]
+[node name="CarpLabel" type="ColorRect" parent="Bestiary/Scroll/BestiaryContainer"]
 custom_minimum_size = Vector2(0, 130)
 layout_mode = 2
 mouse_filter = 1
 color = Color(0.16, 0.16, 0.16, 1)
 
-[node name="FishTexture" type="TextureRect" parent="Bestiary/Scroll/BestiaryContainer/TroutLabel"]
+[node name="FishTexture" type="TextureRect" parent="Bestiary/Scroll/BestiaryContainer/CarpLabel"]
 modulate = Color(0, 0, 0, 1)
 layout_mode = 0
 offset_left = 42.0
 offset_top = 2.0
 offset_right = 176.0
 offset_bottom = 128.0
-texture = ExtResource("7_rj586")
+texture = ExtResource("12_0h7mo")
 
-[node name="NameLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/TroutLabel"]
+[node name="NameLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/CarpLabel"]
 layout_mode = 0
 offset_left = 251.0
 offset_top = 13.0
@@ -519,7 +523,7 @@ theme_override_fonts/font = ExtResource("7_d21ai")
 theme_override_font_sizes/font_size = 32
 text = "Nazwa:"
 
-[node name="FishNameLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/TroutLabel/NameLabel"]
+[node name="FishNameLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/CarpLabel/NameLabel"]
 layout_mode = 0
 offset_left = 30.0
 offset_top = 50.0
@@ -530,7 +534,7 @@ theme_override_font_sizes/font_size = 32
 text = "???
 "
 
-[node name="RarityLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/TroutLabel"]
+[node name="RarityLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/CarpLabel"]
 layout_mode = 0
 offset_left = 499.0
 offset_top = 13.0
@@ -543,7 +547,7 @@ text = "Występowanie:
 "
 clip_text = true
 
-[node name="FishRarityLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/TroutLabel/RarityLabel"]
+[node name="FishRarityLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/CarpLabel/RarityLabel"]
 layout_mode = 0
 offset_left = 34.0
 offset_top = 50.0
@@ -555,7 +559,7 @@ text = "Wyjątkowe
 "
 clip_text = true
 
-[node name="CaughtLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/TroutLabel"]
+[node name="CaughtLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/CarpLabel"]
 layout_mode = 0
 offset_left = 821.0
 offset_top = 18.0
@@ -566,7 +570,7 @@ theme_override_font_sizes/font_size = 32
 text = "Złownionych:
 "
 
-[node name="FishCaughtLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/TroutLabel/CaughtLabel"]
+[node name="FishCaughtLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/CarpLabel/CaughtLabel"]
 layout_mode = 0
 offset_left = 88.0
 offset_top = 53.0

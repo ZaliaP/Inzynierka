@@ -16,7 +16,7 @@ var current_fish_rep: int = 0
 
 #jakie ryby możemy łowić
 var fish_name: Array[String] = [
-	"Sardynki", "Bass", "Sum", "Trout", "Pike", "Legendary Carp"
+	"Sardynki", "Bielona", "Sum", "Karp", "Pike", "Legendary Carp"
 ]
 
 var caught_count: Array[int] = [0, 0, 0, 0, 0, 0]
