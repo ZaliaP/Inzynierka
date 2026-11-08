@@ -13,13 +13,23 @@ var current_fish_index: int = 0
 var current_fish_weight: float = 0
 var current_fish_time: float = 0
 var current_fish_rep: int = 0
+var current_fish_drawing: int = 0
 
 #jakie ryby możemy łowić
 var fish_name: Array[String] = [
-	"Sardynki", "Bielona", "Sum", "Karp", "Pike", "Legendary Carp"
+	"Sardynki", "Bielona", "Sum", "Karp", "Krewetka", "Legendary Carp"
 ]
 
 var caught_count: Array[int] = [0, 0, 0, 0, 0, 0]
+
+var fish_drawing = [
+	preload("res://art/sardynki.png"),
+	preload("res://art/bielona.png"),
+	preload("res://art/sum.png"),
+	preload("res://art/carp.png"),
+	preload("res://art/krewetka.png"),
+	preload("res://art/bluegill.png")
+]
 
 var fish_weights: Array[int] = [50, 20, 10, 8, 7, 5] #szansa na złowienie danej ryby, w procentach
 var fish_zone_widths: Array[int] = [130, 100, 80, 65, 50, 35] #rozmiar paska łowienia

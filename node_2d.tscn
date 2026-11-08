@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://cjuseh3vq1kto"]
+[gd_scene load_steps=21 format=3 uid="uid://cjuseh3vq1kto"]
 
 [ext_resource type="Script" uid="uid://phsl350avi17" path="res://fishing_game.gd" id="1_wtcfe"]
 [ext_resource type="Texture2D" uid="uid://s2cdqbejygqw" path="res://art/sunset.png" id="2_epypp"]
@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://bk507qy2kqxg" path="res://art/sum.png" id="10_ir8iy"]
 [ext_resource type="Texture2D" uid="uid://dmwe1f4whwe5w" path="res://art/bielona.png" id="10_x0ka3"]
 [ext_resource type="Texture2D" uid="uid://uct6qq8e0mh2" path="res://art/carp.png" id="12_0h7mo"]
+[ext_resource type="Texture2D" uid="uid://c17btdpg71vjf" path="res://art/krewetka.png" id="13_nr8wp"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_q6r6c"]
 
@@ -98,10 +99,10 @@ mouse_filter = 1
 
 [node name="Qte" type="TextureProgressBar" parent="Gamelayer/CatchBar"]
 layout_mode = 0
-offset_left = 150.0
-offset_top = -88.0
-offset_right = 215.38458
-offset_bottom = -18.615387
+offset_left = 106.0
+offset_top = -87.0
+offset_right = 171.38458
+offset_bottom = -17.615387
 scale = Vector2(1.5, 1.5)
 value = 100.0
 fill_mode = 4
@@ -190,11 +191,15 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -75.0
-offset_top = -23.0
-offset_right = 75.0
+offset_left = -143.0
+offset_top = -487.0
+offset_right = 7.0
+offset_bottom = -455.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 25
+horizontal_alignment = 1
 
 [node name="OpenBestiary" type="Button" parent="UI"]
 offset_left = 986.0
@@ -204,6 +209,14 @@ offset_bottom = 68.0
 theme_override_fonts/font = ExtResource("7_d21ai")
 theme_override_font_sizes/font_size = 23
 text = "Bestiariusz"
+
+[node name="FishTexture" type="TextureRect" parent="UI"]
+texture_filter = 1
+offset_left = 432.99997
+offset_top = 190.0
+offset_right = 472.99997
+offset_bottom = 230.0
+scale = Vector2(1.35, 1.35)
 
 [node name="BiteTimer" type="Timer" parent="."]
 one_shot = true
@@ -242,6 +255,7 @@ offset_left = 18.0
 offset_top = 101.0
 offset_right = 1131.0
 offset_bottom = 652.0
+mouse_filter = 0
 theme = SubResource("Theme_ir8iy")
 
 [node name="BestiaryContainer" type="VBoxContainer" parent="Bestiary/Scroll"]
@@ -252,7 +266,7 @@ size_flags_vertical = 3
 [node name="SardinelLabel" type="ColorRect" parent="Bestiary/Scroll/BestiaryContainer"]
 custom_minimum_size = Vector2(0, 130)
 layout_mode = 2
-mouse_filter = 1
+mouse_filter = 2
 color = Color(0.16, 0.16, 0.16, 1)
 
 [node name="FishTexture" type="TextureRect" parent="Bestiary/Scroll/BestiaryContainer/SardinelLabel"]
@@ -263,6 +277,7 @@ offset_left = 42.0
 offset_top = 2.0
 offset_right = 176.0
 offset_bottom = 128.0
+mouse_filter = 2
 texture = ExtResource("8_4d7sh")
 
 [node name="NameLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/SardinelLabel"]
@@ -335,7 +350,7 @@ text = "0"
 [node name="BielonaLabel" type="ColorRect" parent="Bestiary/Scroll/BestiaryContainer"]
 custom_minimum_size = Vector2(0, 130)
 layout_mode = 2
-mouse_filter = 1
+mouse_filter = 2
 color = Color(0.16, 0.16, 0.16, 1)
 
 [node name="FishTexture" type="TextureRect" parent="Bestiary/Scroll/BestiaryContainer/BielonaLabel"]
@@ -346,6 +361,7 @@ offset_left = 42.0
 offset_top = 2.0
 offset_right = 176.0
 offset_bottom = 128.0
+mouse_filter = 2
 texture = ExtResource("10_x0ka3")
 
 [node name="NameLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/BielonaLabel"]
@@ -418,7 +434,7 @@ text = "0"
 [node name="SumLabel" type="ColorRect" parent="Bestiary/Scroll/BestiaryContainer"]
 custom_minimum_size = Vector2(0, 130)
 layout_mode = 2
-mouse_filter = 1
+mouse_filter = 2
 color = Color(0.16, 0.16, 0.16, 1)
 
 [node name="FishTexture" type="TextureRect" parent="Bestiary/Scroll/BestiaryContainer/SumLabel"]
@@ -429,6 +445,7 @@ offset_left = 42.0
 offset_top = 2.0
 offset_right = 176.0
 offset_bottom = 128.0
+mouse_filter = 2
 texture = ExtResource("10_ir8iy")
 
 [node name="NameLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/SumLabel"]
@@ -501,7 +518,7 @@ text = "0"
 [node name="CarpLabel" type="ColorRect" parent="Bestiary/Scroll/BestiaryContainer"]
 custom_minimum_size = Vector2(0, 130)
 layout_mode = 2
-mouse_filter = 1
+mouse_filter = 2
 color = Color(0.16, 0.16, 0.16, 1)
 
 [node name="FishTexture" type="TextureRect" parent="Bestiary/Scroll/BestiaryContainer/CarpLabel"]
@@ -511,6 +528,7 @@ offset_left = 42.0
 offset_top = 2.0
 offset_right = 176.0
 offset_bottom = 128.0
+mouse_filter = 2
 texture = ExtResource("12_0h7mo")
 
 [node name="NameLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/CarpLabel"]
@@ -580,22 +598,23 @@ theme_override_fonts/font = ExtResource("7_d21ai")
 theme_override_font_sizes/font_size = 32
 text = "0"
 
-[node name="PikeLabel" type="ColorRect" parent="Bestiary/Scroll/BestiaryContainer"]
+[node name="ShrimpLabel" type="ColorRect" parent="Bestiary/Scroll/BestiaryContainer"]
 custom_minimum_size = Vector2(0, 130)
 layout_mode = 2
-mouse_filter = 1
+mouse_filter = 2
 color = Color(0.16, 0.16, 0.16, 1)
 
-[node name="FishTexture" type="TextureRect" parent="Bestiary/Scroll/BestiaryContainer/PikeLabel"]
+[node name="FishTexture" type="TextureRect" parent="Bestiary/Scroll/BestiaryContainer/ShrimpLabel"]
 modulate = Color(0, 0, 0, 1)
 layout_mode = 0
 offset_left = 42.0
 offset_top = 2.0
 offset_right = 176.0
 offset_bottom = 128.0
-texture = ExtResource("7_rj586")
+mouse_filter = 2
+texture = ExtResource("13_nr8wp")
 
-[node name="NameLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/PikeLabel"]
+[node name="NameLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/ShrimpLabel"]
 layout_mode = 0
 offset_left = 251.0
 offset_top = 13.0
@@ -605,7 +624,7 @@ theme_override_fonts/font = ExtResource("7_d21ai")
 theme_override_font_sizes/font_size = 32
 text = "Nazwa:"
 
-[node name="FishNameLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/PikeLabel/NameLabel"]
+[node name="FishNameLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/ShrimpLabel/NameLabel"]
 layout_mode = 0
 offset_left = 30.0
 offset_top = 50.0
@@ -616,7 +635,7 @@ theme_override_font_sizes/font_size = 32
 text = "???
 "
 
-[node name="RarityLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/PikeLabel"]
+[node name="RarityLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/ShrimpLabel"]
 layout_mode = 0
 offset_left = 499.0
 offset_top = 13.0
@@ -629,7 +648,7 @@ text = "Występowanie:
 "
 clip_text = true
 
-[node name="FishRarityLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/PikeLabel/RarityLabel"]
+[node name="FishRarityLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/ShrimpLabel/RarityLabel"]
 layout_mode = 0
 offset_left = 34.0
 offset_top = 50.0
@@ -641,7 +660,7 @@ text = "Wyjątkowe
 "
 clip_text = true
 
-[node name="CaughtLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/PikeLabel"]
+[node name="CaughtLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/ShrimpLabel"]
 layout_mode = 0
 offset_left = 821.0
 offset_top = 18.0
@@ -652,7 +671,7 @@ theme_override_font_sizes/font_size = 32
 text = "Złownionych:
 "
 
-[node name="FishCaughtLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/PikeLabel/CaughtLabel"]
+[node name="FishCaughtLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/ShrimpLabel/CaughtLabel"]
 layout_mode = 0
 offset_left = 88.0
 offset_top = 53.0
@@ -665,7 +684,7 @@ text = "0"
 [node name="LegendaryCarpLabel" type="ColorRect" parent="Bestiary/Scroll/BestiaryContainer"]
 custom_minimum_size = Vector2(0, 130)
 layout_mode = 2
-mouse_filter = 1
+mouse_filter = 2
 color = Color(0.16, 0.16, 0.16, 1)
 
 [node name="FishTexture" type="TextureRect" parent="Bestiary/Scroll/BestiaryContainer/LegendaryCarpLabel"]
@@ -675,6 +694,7 @@ offset_left = 42.0
 offset_top = 2.0
 offset_right = 176.0
 offset_bottom = 128.0
+mouse_filter = 2
 texture = ExtResource("7_rj586")
 
 [node name="NameLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/LegendaryCarpLabel"]

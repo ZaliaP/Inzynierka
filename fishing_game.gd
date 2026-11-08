@@ -16,7 +16,7 @@ var current_state: State = State.IDLE
 @onready var bite_timer: Timer = $BiteTimer
 @onready var hook_timer: Timer = $HookTimer
 @onready var quick_time_event: TextureProgressBar = $Gamelayer/CatchBar/Qte
-
+@onready var fish_texture: TextureRect = $UI/FishTexture
 @onready var button_bestiray: Button = $UI/OpenBestiary
 @onready var bestiary: CanvasLayer = $Bestiary
 
@@ -76,14 +76,14 @@ func _set_state(new_state: State) -> void:
 			fish_label.text = ""
 			catch_bar.visible = false
 		State.CASTING:
-			status_label.text = "Line cast..."
-		State.CASTING:
-			status_label.text = "Waiting for a bite..."
+			status_label.text = " "
+		#State.CASTING:
+			#status_label.text = "Waiting for a bite..."
 		State.BITTING:
-			status_label.text = "Something's bitting! Press SPACE to set the hook"
+			status_label.text = "Coś bierze, kliknij aby spróbować to złowić"
 			_start_bob()
 		State.REELING:
-			status_label.text = " Stop the bar in the green zone"
+			status_label.text = "Kliknij, aby zatrzymać pasek przed dojściem do końca"
 			catch_bar.visible = true
 			target_zone.size.x = FishData.fish_zone_widths[FishData.current_fish_index]
 			var zone_max_x: float = catch_bar.size.x - target_zone.size.x
@@ -95,8 +95,8 @@ func _set_state(new_state: State) -> void:
 		State.SUCCESS:
 			catch_bar.visible = false
 		State.FAIL:
-			status_label.text = "It got away..."
-			fish_label.text = ">--*"
+			status_label.text = "Ryba uciekła"
+			fish_label.text = " "
 			catch_bar.visible = false
 			
 			
@@ -152,7 +152,7 @@ func _on_bite_timer_timeout() -> void:
 	
 	
 func _no_bite() -> void:
-	status_label.text = "No bites... reeling in"
+	status_label.text = "Ryby nie chcą brać..."
 	await get_tree().create_timer(1.0).timeout
 	var reel_tween: Tween = create_tween()
 	reel_tween.tween_property(hook, "position:y", FishData.HOOK_START_Y, 0.6).set_ease(Tween.EASE_OUT)
@@ -193,7 +193,7 @@ func _attempt_catch() -> void:
 func _success() -> void:
 	var fish: String = FishData.current_fish
 	_update_catch_label()
-	status_label.text = "Reeling in..."
+	status_label.text = " "
 	#fish_label.text = "Reeling in..."
 	FishData.indicator_speed = min(FishData.indicator_speed + 20.0, 600.0)
 	_set_state(State.SUCCESS)
@@ -202,7 +202,9 @@ func _success() -> void:
 	reel_tween.tween_property(hook, "position:y", FishData.HOOK_START_Y, 0.6).set_ease(Tween.EASE_OUT)
 	await reel_tween.finished
 	hook.visible = false
-	status_label.text = "You caught a %.1f lb %s" % [FishData.current_fish_weight, fish]
+	#status_label.text = "You caught a %.1f lb %s" % [FishData.current_fish_weight, fish]
+	fish_label.text = "To %s" % [fish]
+	fish_texture.texture = FishData.fish_drawing[FishData.current_fish_drawing]
 	
 	var i = FishData.fish_name.find(FishData.current_fish, 0)
 	FishData.caught_count[i] += 1
@@ -210,6 +212,7 @@ func _success() -> void:
 	SaveProgress._add_fish(fish)
 	_update_catch_label()
 	await get_tree().create_timer(1.0).timeout
+	fish_texture.texture = null
 	_set_state(State.IDLE)
 	
 	
@@ -240,6 +243,7 @@ func _pick_fish() -> void:
 			FishData.current_fish_weight = snappedf(randf_range(FishData.fish_min_weights[i], FishData.fish_max_weights[i]), 0.1)
 			FishData.current_fish_time = randf_range(FishData.fishing_time_min[i], FishData.fishing_time_max[i])
 			FishData.current_fish_rep = randi_range(FishData.fish_rep_min[i], FishData.fish_rep_max[i])
+			FishData.current_fish_drawing = i
 			return
 	
 	FishData.current_fish = FishData.fish_name[0]
@@ -247,3 +251,4 @@ func _pick_fish() -> void:
 	FishData.current_fish_weight = snappedf(randf_range(FishData.fish_min_weights[0], FishData.fish_max_weights[0]), 0.1)
 	FishData.current_fish_time = randf_range(FishData.fishing_time_min[0], FishData.fishing_time_max[0])
 	FishData.current_fish_rep = randi_range(FishData.fish_rep_min[0], FishData.fish_rep_max[0])
+	FishData.current_fish_drawing = 0
