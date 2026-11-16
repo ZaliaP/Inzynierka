@@ -17,7 +17,7 @@ var current_fish_drawing: int = 0
 
 #jakie ryby możemy łowić
 var fish_name: Array[String] = [
-	"Sardynki", "Bielona", "Sum", "Karp", "Krewetka", "Legendary Carp"
+	"Sardynki", "Bielona", "Sum", "Karp", "Krewetka", "Rekin Z."
 ]
 
 var caught_count: Array[int] = [0, 0, 0, 0, 0, 0]
@@ -28,7 +28,7 @@ var fish_drawing = [
 	preload("res://art/sum.png"),
 	preload("res://art/carp.png"),
 	preload("res://art/krewetka.png"),
-	preload("res://art/bluegill.png")
+	preload("res://art/rekin.png")
 ]
 
 var fish_weights: Array[int] = [50, 20, 10, 8, 7, 5] #szansa na złowienie danej ryby, w procentach
