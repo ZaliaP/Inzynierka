@@ -1,8 +1,9 @@
-[gd_scene load_steps=21 format=3 uid="uid://cjuseh3vq1kto"]
+[gd_scene load_steps=22 format=3 uid="uid://cjuseh3vq1kto"]
 
 [ext_resource type="Script" uid="uid://phsl350avi17" path="res://fishing_game.gd" id="1_wtcfe"]
 [ext_resource type="Texture2D" uid="uid://s2cdqbejygqw" path="res://art/sunset.png" id="2_epypp"]
 [ext_resource type="Texture2D" uid="uid://ct6y8txs02bvl" path="res://art/water.png" id="3_0hol4"]
+[ext_resource type="Texture2D" uid="uid://f3xnxua7otn8" path="res://art/clouds.png" id="3_d2bti"]
 [ext_resource type="Texture2D" uid="uid://bbqiroku1sboy" path="res://art/pier.png" id="4_hqns4"]
 [ext_resource type="Texture2D" uid="uid://rfexjmunshit" path="res://art/under.png" id="4_kdubu"]
 [ext_resource type="Texture2D" uid="uid://c6p0grdim7isl" path="res://art/progress.png" id="5_d21ai"]
@@ -45,6 +46,41 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_epypp")
 
+[node name="CloudsBack" type="Parallax2D" parent="Gamelayer"]
+repeat_size = Vector2(480, 0)
+autoscroll = Vector2(2, 0)
+
+[node name="Clouds" type="Sprite2D" parent="Gamelayer/CloudsBack"]
+modulate = Color(0.68718, 0.6708, 0.78, 0.7058824)
+position = Vector2(-1.5258789e-05, -80)
+scale = Vector2(2.40625, 2.003704)
+texture = ExtResource("3_d2bti")
+centered = false
+
+[node name="CloudsMiddle" type="Parallax2D" parent="Gamelayer"]
+repeat_size = Vector2(800, 0)
+autoscroll = Vector2(3.5, 0)
+repeat_times = 2
+
+[node name="Clouds" type="Sprite2D" parent="Gamelayer/CloudsMiddle"]
+modulate = Color(0.96, 0.90239996, 0.92160004, 0.7058824)
+position = Vector2(-779.00006, -98)
+scale = Vector2(2.40625, 2.3925927)
+texture = ExtResource("3_d2bti")
+centered = false
+
+[node name="CloudsFront" type="Parallax2D" parent="Gamelayer"]
+repeat_size = Vector2(1150, 0)
+autoscroll = Vector2(5, 0)
+repeat_times = 3
+
+[node name="Clouds" type="Sprite2D" parent="Gamelayer/CloudsFront"]
+modulate = Color(1, 1, 1, 0.7058824)
+position = Vector2(657.00006, 0)
+scale = Vector2(2.40625, 2.3925927)
+texture = ExtResource("3_d2bti")
+centered = false
+
 [node name="Water" type="TextureRect" parent="Gamelayer"]
 anchors_preset = 15
 anchor_right = 1.0
@@ -70,8 +106,9 @@ points = PackedVector2Array(580, 224, 680, 341)
 default_color = Color(0.27866575, 0.21857822, 0.1468071, 1)
 
 [node name="FishingLine" type="Line2D" parent="Gamelayer"]
-points = PackedVector2Array(580, 223, 580, 233)
-width = 8.0
+points = PackedVector2Array(580, 223, 580, 233, 580, 233)
+width = 5.0
+default_color = Color(0.9098039, 0.9098039, 0.9098039, 1)
 
 [node name="Hook" type="ColorRect" parent="Gamelayer"]
 visible = false

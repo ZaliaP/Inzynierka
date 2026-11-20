@@ -2,6 +2,8 @@ extends Node
 
 const HOOK_START_Y: float = 223.0
 const HOOK_WATER_Y: float = 490.0
+const HOOK_START_X: float = 580.0
+var HOOK_WATER_X: float = 0.0
 const NO_BITE_CHANCE: float = 0.15
 
 var catch_count: int =0 #ile ryb

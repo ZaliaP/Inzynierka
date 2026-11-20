@@ -21,6 +21,7 @@ var current_state: State = State.IDLE
 @onready var bestiary: CanvasLayer = $Bestiary
 
 var tween_qte: Tween
+var animation_bob: Tween
 var _active = false
 var rep
 
@@ -45,7 +46,8 @@ func _open_bestiary() -> void:
 
 func _process(delta: float) -> void:
 	if hook.visible:
-		fishing_line.set_point_position(1, hook.position + Vector2(5.0, 0.0))
+		#fishing_line.set_point_position(1, hook.position + Vector2(150.0, -100.0))
+		fishing_line.set_point_position(2, hook.position + Vector2(5.0, 0.0))
 	if current_state != State.REELING:
 		return
 	_move_indicator(delta)
@@ -77,9 +79,13 @@ func _set_state(new_state: State) -> void:
 			catch_bar.visible = false
 		State.CASTING:
 			status_label.text = " "
+			FishData.HOOK_WATER_X = randf_range(250.0, 400.0)
 		#State.CASTING:
 			#status_label.text = "Waiting for a bite..."
 		State.BITTING:
+			if animation_bob:
+				animation_bob.kill()
+				animation_bob = null
 			status_label.text = "Coś bierze, kliknij aby spróbować to złowić"
 			_start_bob()
 		State.REELING:
@@ -117,12 +123,19 @@ func _cast() -> void:
 	_set_state(State.CASTING)
 	hook.visible = true
 	var tween: Tween = create_tween()
-	tween.tween_property(hook, "position:y", FishData.HOOK_WATER_Y, 0.8).set_ease(Tween.EASE_IN)
+	#tween.tween_property(hook, "position:y", FishData.HOOK_WATER_Y, 0.8).set_ease(Tween.EASE_IN)
+	tween.tween_property(hook, "position", Vector2(FishData.HOOK_WATER_X,FishData.HOOK_WATER_Y), 0.8).set_ease(Tween.EASE_IN)
+	_animation_bob()
 	tween.tween_callback(func() -> void:
 		bite_timer.wait_time = randf_range(1.5, 3.5)
 		bite_timer.start()
 		_set_state(State.WAITING))
 	
+func _animation_bob() -> void:
+	animation_bob = create_tween().set_loops()
+	animation_bob.tween_property(hook, "position", Vector2(FishData.HOOK_WATER_X, FishData.HOOK_WATER_Y), 1.0) # Uses TRANS_LINEAR.
+	animation_bob.set_trans(Tween.TRANS_SINE)
+	animation_bob.tween_property(hook, "position", Vector2(FishData.HOOK_WATER_X, FishData.HOOK_WATER_Y-5), 1.0)
 
 func _set_hook() -> void:
 	hook_timer.stop()
@@ -153,9 +166,13 @@ func _on_bite_timer_timeout() -> void:
 	
 func _no_bite() -> void:
 	status_label.text = "Ryby nie chcą brać..."
+	if animation_bob:
+		animation_bob.kill()
+		animation_bob = null
 	await get_tree().create_timer(1.0).timeout
 	var reel_tween: Tween = create_tween()
-	reel_tween.tween_property(hook, "position:y", FishData.HOOK_START_Y, 0.6).set_ease(Tween.EASE_OUT)
+	#reel_tween.tween_property(hook, "position:y", FishData.HOOK_START_Y, 0.6).set_ease(Tween.EASE_OUT)
+	reel_tween.tween_property(hook, "position", Vector2(FishData.HOOK_START_X, FishData.HOOK_START_Y), 0.6).set_ease(Tween.EASE_OUT)
 	await reel_tween.finished
 	hook.visible = false
 	_set_state(State.IDLE)
@@ -167,15 +184,21 @@ func _on_hook_timer_timeout() -> void:
 func _start_bob() -> void:
 	_stop_bob()
 	FishData.bob_tween = create_tween().set_loops()
-	FishData.bob_tween.tween_property(hook, "position:y", FishData.HOOK_WATER_Y - 12.0, 0.35).set_ease(Tween.EASE_IN_OUT)
-	FishData.bob_tween.tween_property(hook, "position:y", FishData.HOOK_WATER_Y, 0.35).set_ease(Tween.EASE_IN_OUT)
-		
+	FishData.bob_tween.tween_property(hook, "position", Vector2(FishData.HOOK_WATER_X, FishData.HOOK_WATER_Y), 0.4) # Uses TRANS_LINEAR.
+	FishData.bob_tween.set_trans(Tween.TRANS_SINE)
+	FishData.bob_tween.tween_property(hook, "position", Vector2(FishData.HOOK_WATER_X, FishData.HOOK_WATER_Y-8), 0.4)
+	#FishData.bob_tween.tween_property(hook, "position:x", FishData.HOOK_WATER_X , 0.35).set_ease(Tween.EASE_IN_OUT)
+	#FishData.bob_tween.tween_property(hook, "position:y", FishData.HOOK_WATER_Y - 12.0, 0.35).set_ease(Tween.EASE_IN_OUT)
+	#FishData.bob_tween.tween_property(hook, "position:y", FishData.HOOK_WATER_Y, 0.35).set_ease(Tween.EASE_IN_OUT)
+	#FishData.bob_tween.tween_property(hook, "position", Vector2(FishData.HOOK_WATER_Y, FishData.HOOK_WATER_X), 0.35).set_ease(Tween.EASE_IN_OUT)
+	
 		
 func _stop_bob() -> void:
 	if FishData.bob_tween:
 		FishData.bob_tween.kill()
 		FishData.bob_tween = null
 	hook.position.y = FishData.HOOK_WATER_Y
+	hook.position.x = FishData.HOOK_WATER_X
 		
 		
 func _attempt_catch() -> void:
@@ -199,7 +222,8 @@ func _success() -> void:
 	_set_state(State.SUCCESS)
 	_stop_bob()
 	var reel_tween: Tween = create_tween()
-	reel_tween.tween_property(hook, "position:y", FishData.HOOK_START_Y, 0.6).set_ease(Tween.EASE_OUT)
+	#reel_tween.tween_property(hook, "position:y", FishData.HOOK_START_Y, 0.6).set_ease(Tween.EASE_OUT)
+	reel_tween.tween_property(hook, "position", Vector2(FishData.HOOK_START_X, FishData.HOOK_START_Y), 0.6).set_ease(Tween.EASE_OUT)
 	await reel_tween.finished
 	hook.visible = false
 	#status_label.text = "You caught a %.1f lb %s" % [FishData.current_fish_weight, fish]
@@ -222,7 +246,8 @@ func _fail() -> void:
 	_active = false
 	#tween_qte.kill()
 	var reel_tween: Tween = create_tween()
-	reel_tween.tween_property(hook, "position:y", FishData.HOOK_START_Y, 0.6).set_ease(Tween.EASE_OUT)
+	#reel_tween.tween_property(hook, "position:y", FishData.HOOK_START_Y, 0.6).set_ease(Tween.EASE_OUT)
+	reel_tween.tween_property(hook, "position", Vector2(FishData.HOOK_START_X, FishData.HOOK_START_Y), 0.6).set_ease(Tween.EASE_OUT)
 	await reel_tween.finished
 	hook.visible = false
 	_set_state(State.IDLE)
