@@ -18,19 +18,30 @@ var current_state: State = State.IDLE
 @onready var quick_time_event: TextureProgressBar = $Gamelayer/CatchBar/Qte
 @onready var fish_texture: TextureRect = $UI/FishTexture
 @onready var button_bestiray: Button = $UI/OpenBestiary
+@onready var button_eq: Button = $UI/OpenEQ
 @onready var bestiary: CanvasLayer = $Bestiary
+@onready var eq: CanvasLayer = $EQ
 
 var tween_qte: Tween
 var animation_bob: Tween
 var _active = false
 var rep
 
+const FISH_NUMBER: int = 10
+
 func _update_catch_label() -> void:
 	catch_label.text = "%d" % SaveProgress._all_fish()
+	
+func _update_eq_button() -> void:
+	if SaveProgress._all_fish() < FISH_NUMBER:
+		button_eq.text = "%d/%d" % [SaveProgress._all_fish(), FISH_NUMBER]
+	else:
+		button_eq.text = "Plecak"
 
 #logika gry
 func _ready() -> void:
 	button_bestiray.pressed.connect(_open_bestiary)
+	button_eq.pressed.connect(_open_eq)
 	
 	catch_bar.visible = false
 	hook.visible = false
@@ -38,11 +49,16 @@ func _ready() -> void:
 	hook_timer.timeout.connect(_on_hook_timer_timeout)
 	_set_state(State.IDLE)
 	_update_catch_label()
+	_update_eq_button()
 	
 	
 func _open_bestiary() -> void:
 	bestiary._open()
 	
+
+func _open_eq() -> void:
+	if SaveProgress._all_fish() >= FISH_NUMBER:
+		eq._open()
 
 func _process(delta: float) -> void:
 	if hook.visible:
@@ -216,6 +232,7 @@ func _attempt_catch() -> void:
 func _success() -> void:
 	var fish: String = FishData.current_fish
 	_update_catch_label()
+	_update_eq_button()
 	status_label.text = " "
 	#fish_label.text = "Reeling in..."
 	FishData.indicator_speed = min(FishData.indicator_speed + 20.0, 600.0)
@@ -235,6 +252,7 @@ func _success() -> void:
 	
 	SaveProgress._add_fish(fish)
 	_update_catch_label()
+	_update_eq_button()
 	await get_tree().create_timer(1.0).timeout
 	fish_texture.texture = null
 	_set_state(State.IDLE)
@@ -277,3 +295,4 @@ func _pick_fish() -> void:
 	FishData.current_fish_time = randf_range(FishData.fishing_time_min[0], FishData.fishing_time_max[0])
 	FishData.current_fish_rep = randi_range(FishData.fish_rep_min[0], FishData.fish_rep_max[0])
 	FishData.current_fish_drawing = 0
+	
