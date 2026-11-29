@@ -26,6 +26,8 @@ var tween_qte: Tween
 var animation_bob: Tween
 var _active = false
 var rep
+var item_chance: float = 0.5
+var co_wypadlo: int
 
 const FISH_NUMBER: int = 10
 
@@ -155,7 +157,25 @@ func _animation_bob() -> void:
 
 func _set_hook() -> void:
 	hook_timer.stop()
-	_pick_fish()
+	#losowanie czy przedmiot czy ryba
+	if SaveProgress._all_fish() >= FISH_NUMBER:
+		var total: float = 0
+		for i in range(FishData.items.size()):
+			total += FishData.items[i].chance
+		var roll: int = randi_range(0, 4)
+		print("Roll %d" % roll)
+		print(total)
+		if total > roll:
+			FishData.current_fish_time = randf_range(4.0, 7.0)
+			FishData.current_fish_rep = randi_range(1, 4)
+			co_wypadlo = 2
+			_pick_item()
+		else: 
+			co_wypadlo = 1
+			_pick_fish()
+	else:
+		co_wypadlo = 1
+		_pick_fish()
 	_set_state(State.REELING)
 	
 	rep = FishData.current_fish_rep
@@ -230,32 +250,58 @@ func _attempt_catch() -> void:
 		_fishing_remaining_rep()
 		
 func _success() -> void:
-	var fish: String = FishData.current_fish
-	_update_catch_label()
-	_update_eq_button()
-	status_label.text = " "
-	#fish_label.text = "Reeling in..."
-	FishData.indicator_speed = min(FishData.indicator_speed + 20.0, 600.0)
-	_set_state(State.SUCCESS)
-	_stop_bob()
-	var reel_tween: Tween = create_tween()
-	#reel_tween.tween_property(hook, "position:y", FishData.HOOK_START_Y, 0.6).set_ease(Tween.EASE_OUT)
-	reel_tween.tween_property(hook, "position", Vector2(FishData.HOOK_START_X, FishData.HOOK_START_Y), 0.6).set_ease(Tween.EASE_OUT)
-	await reel_tween.finished
-	hook.visible = false
-	#status_label.text = "You caught a %.1f lb %s" % [FishData.current_fish_weight, fish]
-	fish_label.text = "To %s" % [fish]
-	fish_texture.texture = FishData.fish_drawing[FishData.current_fish_drawing]
-	
-	var i = FishData.fish_name.find(FishData.current_fish, 0)
-	FishData.caught_count[i] += 1
-	
-	SaveProgress._add_fish(fish)
-	_update_catch_label()
-	_update_eq_button()
-	await get_tree().create_timer(1.0).timeout
-	fish_texture.texture = null
-	_set_state(State.IDLE)
+	if co_wypadlo == 1:
+		var fish: String = FishData.current_fish
+		_update_catch_label()
+		_update_eq_button()
+		status_label.text = " "
+		#fish_label.text = "Reeling in..."
+		FishData.indicator_speed = min(FishData.indicator_speed + 20.0, 600.0)
+		_set_state(State.SUCCESS)
+		_stop_bob()
+		var reel_tween: Tween = create_tween()
+		#reel_tween.tween_property(hook, "position:y", FishData.HOOK_START_Y, 0.6).set_ease(Tween.EASE_OUT)
+		reel_tween.tween_property(hook, "position", Vector2(FishData.HOOK_START_X, FishData.HOOK_START_Y), 0.6).set_ease(Tween.EASE_OUT)
+		await reel_tween.finished
+		hook.visible = false
+		#status_label.text = "You caught a %.1f lb %s" % [FishData.current_fish_weight, fish]
+		fish_label.text = "To %s" % [fish]
+		fish_texture.texture = FishData.fish_drawing[FishData.current_fish_drawing]
+		
+		var i = FishData.fish_name.find(FishData.current_fish, 0)
+		FishData.caught_count[i] += 1
+		
+		SaveProgress._add_fish(fish)
+		
+		_update_catch_label()
+		_update_eq_button()
+		await get_tree().create_timer(1.0).timeout
+		fish_texture.texture = null
+		_set_state(State.IDLE)
+	else:
+		var item: String = FishData.current_item
+		_update_catch_label()
+		_update_eq_button()
+		status_label.text = " "
+		_set_state(State.SUCCESS)
+		_stop_bob()
+		var reel_tween: Tween = create_tween()
+		reel_tween.tween_property(hook, "position", Vector2(FishData.HOOK_START_X, FishData.HOOK_START_Y), 0.6).set_ease(Tween.EASE_OUT)
+		await reel_tween.finished
+		hook.visible = false
+		fish_label.text = "To %s" % [item] 
+		fish_texture.texture = FishData.current_item_texture
+		
+		#var i = FishData.fish_name.find(FishData.current_fish, 0)
+		#FishData.caught_count[i] += 1
+		
+		SaveProgress._add_item(FishData.current_item_id)
+		
+		_update_catch_label()
+		_update_eq_button()
+		await get_tree().create_timer(1.0).timeout
+		fish_texture.texture = null
+		_set_state(State.IDLE)
 	
 	
 func _fail() -> void:
@@ -288,7 +334,7 @@ func _pick_fish() -> void:
 			FishData.current_fish_rep = randi_range(FishData.fish_rep_min[i], FishData.fish_rep_max[i])
 			FishData.current_fish_drawing = i
 			return
-	
+
 	FishData.current_fish = FishData.fish_name[0]
 	FishData.current_fish_index = 0
 	FishData.current_fish_weight = snappedf(randf_range(FishData.fish_min_weights[0], FishData.fish_max_weights[0]), 0.1)
@@ -296,3 +342,19 @@ func _pick_fish() -> void:
 	FishData.current_fish_rep = randi_range(FishData.fish_rep_min[0], FishData.fish_rep_max[0])
 	FishData.current_fish_drawing = 0
 	
+func _pick_item() -> void:
+	print("przedmiot")
+	
+	var total: float = 0
+	for i in range(FishData.items.size()):
+		total += FishData.items[i].chance
+	var roll: float = fmod(randf(), total)
+	
+	var cumulative: float = 0.0
+	for i in range(FishData.items.size()):
+		cumulative += FishData.items[i].chance
+		if roll < cumulative:
+			FishData.current_item = FishData.items[i].name
+			FishData.current_item_id = FishData.items[i].id
+			FishData.current_item_texture = FishData.items[i].texture
+			return

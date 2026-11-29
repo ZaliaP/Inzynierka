@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="itemRes" load_steps=3 format=3 uid="uid://dwfpfd0ppxolj"]
+
+[ext_resource type="Script" uid="uid://cr1guot73fdca" path="res://item_res.gd" id="1_fgn0s"]
+[ext_resource type="Texture2D" uid="uid://dauxay6h57y5s" path="res://art/bluegill.png" id="2_s8i2b"]
+
+[resource]
+script = ExtResource("1_fgn0s")
+chance = 2.0
+texture = ExtResource("2_s8i2b")
+description = "ROOOBAK"
+name = "Robak"
+id = "2"
+metadata/_custom_type_script = "uid://cr1guot73fdca"

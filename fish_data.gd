@@ -42,3 +42,19 @@ var fishing_time_min: Array[float] = [1.5, 1.3, 1.0, 0.7, 0.5, 0.35]
 var fishing_time_max: Array[float] = [2.0, 1.5, 1.2, 1.0, 0.8, 0.5]
 var fish_rep_min: Array[int] = [1, 1, 1, 1, 1, 1]
 var fish_rep_max: Array[int] = [3, 3, 2, 2, 2, 1]
+
+#przedmioty do ekwipunku
+var current_item: String = " " #nazwa ryby
+var current_item_id: String = "0" 
+var current_item_texture: Texture = null
+
+var items : Array[itemRes] = [
+	preload("res://items/seed.tres"),
+	preload("res://items/worm.tres")
+	]
+	
+func _find_item_from_id (item_id : String) -> itemRes:
+	for i in range(items.size()):
+		if items[i].id == item_id:
+			return items[i]
+	return

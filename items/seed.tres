@@ -1,7 +1,13 @@
-[gd_resource type="Resource" script_class="itemRes" load_steps=2 format=3 uid="uid://bvycra180bwq3"]
+[gd_resource type="Resource" script_class="itemRes" load_steps=3 format=3 uid="uid://bvycra180bwq3"]
 
 [ext_resource type="Script" uid="uid://cr1guot73fdca" path="res://item_res.gd" id="1_vi7yq"]
+[ext_resource type="Texture2D" uid="uid://dauxay6h57y5s" path="res://art/bluegill.png" id="2_vas8u"]
 
 [resource]
 script = ExtResource("1_vi7yq")
+chance = 0.5
+texture = ExtResource("2_vas8u")
+description = "SAADZONKA"
+name = "Sadzonka"
+id = "1"
 metadata/_custom_type_script = "uid://cr1guot73fdca"

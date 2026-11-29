@@ -1,0 +1,1017 @@
+[gd_scene load_steps=27 format=3 uid="uid://cjuseh3vq1kto"]
+
+[ext_resource type="Script" uid="uid://phsl350avi17" path="res://fishing_game.gd" id="1_wtcfe"]
+[ext_resource type="Texture2D" uid="uid://s2cdqbejygqw" path="res://art/sunset.png" id="2_epypp"]
+[ext_resource type="Texture2D" uid="uid://ct6y8txs02bvl" path="res://art/water.png" id="3_0hol4"]
+[ext_resource type="Texture2D" uid="uid://f3xnxua7otn8" path="res://art/clouds.png" id="3_d2bti"]
+[ext_resource type="Texture2D" uid="uid://bbqiroku1sboy" path="res://art/pier.png" id="4_hqns4"]
+[ext_resource type="Texture2D" uid="uid://rfexjmunshit" path="res://art/under.png" id="4_kdubu"]
+[ext_resource type="Shader" uid="uid://cthjnr5f0xxal" path="res://waterShader.gdshader" id="4_ta5nu"]
+[ext_resource type="Texture2D" uid="uid://c6p0grdim7isl" path="res://art/progress.png" id="5_d21ai"]
+[ext_resource type="Script" uid="uid://dnpv5sxcj0cr4" path="res://bestiary.gd" id="6_kdubu"]
+[ext_resource type="FontFile" uid="uid://c48u36iqegbmx" path="res://art/PeaberryBase.ttf" id="7_d21ai"]
+[ext_resource type="Texture2D" uid="uid://c2w6s7tm7imum" path="res://art/sardynki.png" id="8_4d7sh"]
+[ext_resource type="Texture2D" uid="uid://bk507qy2kqxg" path="res://art/sum.png" id="10_ir8iy"]
+[ext_resource type="Texture2D" uid="uid://dmwe1f4whwe5w" path="res://art/bielona.png" id="10_x0ka3"]
+[ext_resource type="Texture2D" uid="uid://uct6qq8e0mh2" path="res://art/carp.png" id="12_0h7mo"]
+[ext_resource type="Texture2D" uid="uid://c17btdpg71vjf" path="res://art/krewetka.png" id="13_nr8wp"]
+[ext_resource type="Texture2D" uid="uid://bkb1vs6xjwpte" path="res://art/rekin.png" id="14_nr8wp"]
+[ext_resource type="Texture2D" uid="uid://5inopk2vujqw" path="res://art/questinMark.png" id="17_flf07"]
+[ext_resource type="Script" uid="uid://babmauqk0fglp" path="res://eq.gd" id="17_k73cj"]
+
+[sub_resource type="CurveTexture" id="CurveTexture_ta5nu"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_flf07"]
+shader = ExtResource("4_ta5nu")
+shader_parameter/nois_texture = SubResource("CurveTexture_ta5nu")
+shader_parameter/distortion = 0.0
+shader_parameter/speed = Vector2(1.5, 0.2)
+shader_parameter/wave_strength = 0.01
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_q6r6c"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kdubu"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_d21ai"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rj586"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4d7sh"]
+
+[sub_resource type="Theme" id="Theme_ir8iy"]
+VScrollBar/styles/grabber = SubResource("StyleBoxEmpty_q6r6c")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxEmpty_kdubu")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxEmpty_d21ai")
+VScrollBar/styles/scroll = SubResource("StyleBoxEmpty_rj586")
+VScrollBar/styles/scroll_focus = SubResource("StyleBoxEmpty_4d7sh")
+
+[node name="FishingGame" type="Node2D"]
+script = ExtResource("1_wtcfe")
+
+[node name="Gamelayer" type="CanvasLayer" parent="."]
+
+[node name="Sunset" type="TextureRect" parent="Gamelayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_epypp")
+
+[node name="CloudsBack" type="Parallax2D" parent="Gamelayer"]
+repeat_size = Vector2(480, 0)
+autoscroll = Vector2(2, 0)
+
+[node name="Clouds" type="Sprite2D" parent="Gamelayer/CloudsBack"]
+modulate = Color(0.68718, 0.6708, 0.78, 0.7058824)
+position = Vector2(-1.5258789e-05, -80)
+scale = Vector2(2.40625, 2.003704)
+texture = ExtResource("3_d2bti")
+centered = false
+
+[node name="CloudsMiddle" type="Parallax2D" parent="Gamelayer"]
+repeat_size = Vector2(800, 0)
+autoscroll = Vector2(3.5, 0)
+repeat_times = 2
+
+[node name="Clouds" type="Sprite2D" parent="Gamelayer/CloudsMiddle"]
+modulate = Color(0.96, 0.90239996, 0.92160004, 0.7058824)
+position = Vector2(-779.00006, -98)
+scale = Vector2(2.40625, 2.3925927)
+texture = ExtResource("3_d2bti")
+centered = false
+
+[node name="CloudsFront" type="Parallax2D" parent="Gamelayer"]
+repeat_size = Vector2(1150, 0)
+autoscroll = Vector2(5, 0)
+repeat_times = 3
+
+[node name="Clouds" type="Sprite2D" parent="Gamelayer/CloudsFront"]
+modulate = Color(1, 1, 1, 0.7058824)
+position = Vector2(657.00006, 0)
+scale = Vector2(2.40625, 2.3925927)
+texture = ExtResource("3_d2bti")
+centered = false
+
+[node name="Water" type="TextureRect" parent="Gamelayer"]
+material = SubResource("ShaderMaterial_flf07")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -23.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_0hol4")
+
+[node name="Pier" type="TextureRect" parent="Gamelayer"]
+texture_filter = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -648.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("4_hqns4")
+stretch_mode = 5
+
+[node name="RodLine" type="Line2D" parent="Gamelayer"]
+points = PackedVector2Array(580, 224, 680, 341)
+default_color = Color(0.27866575, 0.21857822, 0.1468071, 1)
+
+[node name="FishingLine" type="Line2D" parent="Gamelayer"]
+points = PackedVector2Array(580, 223, 580, 233, 580, 233)
+width = 5.0
+default_color = Color(0.9098039, 0.9098039, 0.9098039, 1)
+
+[node name="Hook" type="ColorRect" parent="Gamelayer"]
+visible = false
+offset_left = 580.0
+offset_top = 223.0
+offset_right = 590.0
+offset_bottom = 233.0
+color = Color(0.8652615, 0.2496773, 0.35760996, 1)
+
+[node name="CatchBar" type="Control" parent="Gamelayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -20.0
+offset_right = 200.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="Qte" type="TextureProgressBar" parent="Gamelayer/CatchBar"]
+layout_mode = 0
+offset_left = 106.0
+offset_top = -87.0
+offset_right = 171.38458
+offset_bottom = -17.615387
+scale = Vector2(1.5, 1.5)
+value = 100.0
+fill_mode = 4
+texture_under = ExtResource("4_kdubu")
+texture_progress = ExtResource("5_d21ai")
+
+[node name="Background" type="ColorRect" parent="Gamelayer/CatchBar"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+color = Color(0.70245624, 0.69851136, 0.78482616, 1)
+
+[node name="TargetZone" type="ColorRect" parent="Gamelayer/CatchBar"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+color = Color(0.67663395, 0.42596754, 0.40064082, 1)
+
+[node name="Indicator" type="ColorRect" parent="Gamelayer/CatchBar"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -10.0
+offset_top = -20.0
+offset_right = 10.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="StatusLabel" type="Label" parent="UI"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -114.0
+offset_top = 167.0
+offset_right = 207.0
+offset_bottom = 191.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 23
+text = "Kliknij, aby zacząć łowić"
+
+[node name="CatchLabel" type="Label" parent="UI"]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -403.0
+offset_top = 67.0
+offset_right = -358.0
+offset_bottom = 87.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 20
+text = "0"
+horizontal_alignment = 1
+
+[node name="FishLabel" type="Label" parent="UI"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -161.0
+offset_top = -487.0
+offset_right = -11.0
+offset_bottom = -455.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 25
+horizontal_alignment = 1
+
+[node name="OpenBestiary" type="Button" parent="UI"]
+offset_left = 986.0
+offset_top = 11.0
+offset_right = 1141.0
+offset_bottom = 68.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 23
+text = "Bestiariusz"
+
+[node name="OpenEQ" type="Button" parent="UI"]
+offset_left = 816.0
+offset_top = 11.0
+offset_right = 971.0
+offset_bottom = 68.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 23
+text = "0/100"
+
+[node name="FishTexture" type="TextureRect" parent="UI"]
+texture_filter = 1
+offset_left = 432.99997
+offset_top = 190.0
+offset_right = 472.99997
+offset_bottom = 230.0
+scale = Vector2(1.35, 1.35)
+
+[node name="BiteTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="HookTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="Bestiary" type="CanvasLayer" parent="."]
+visible = false
+script = ExtResource("6_kdubu")
+
+[node name="BestriaryBackground" type="ColorRect" parent="Bestiary"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 1.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.37746894, 0.29086247, 0.22545049, 1)
+
+[node name="BestirayLabel" type="Label" parent="Bestiary"]
+anchors_preset = -1
+anchor_right = 0.291
+anchor_bottom = 0.09
+offset_left = 462.0
+offset_top = 21.0
+offset_right = 353.768
+offset_bottom = 21.679996
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 43
+text = "Bestiariusz"
+
+[node name="Scroll" type="ScrollContainer" parent="Bestiary"]
+offset_left = 18.0
+offset_top = 101.0
+offset_right = 1131.0
+offset_bottom = 652.0
+mouse_filter = 0
+theme = SubResource("Theme_ir8iy")
+
+[node name="BestiaryContainer" type="VBoxContainer" parent="Bestiary/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="SardinelLabel" type="ColorRect" parent="Bestiary/Scroll/BestiaryContainer"]
+custom_minimum_size = Vector2(0, 130)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.16, 0.16, 0.16, 1)
+
+[node name="FishTexture" type="TextureRect" parent="Bestiary/Scroll/BestiaryContainer/SardinelLabel"]
+modulate = Color(0, 0, 0, 1)
+texture_filter = 1
+layout_mode = 0
+offset_left = 42.0
+offset_top = 2.0
+offset_right = 176.0
+offset_bottom = 128.0
+mouse_filter = 2
+texture = ExtResource("8_4d7sh")
+
+[node name="NameLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/SardinelLabel"]
+layout_mode = 0
+offset_left = 251.0
+offset_top = 13.0
+offset_right = 393.0
+offset_bottom = 59.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Nazwa:"
+
+[node name="FishNameLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/SardinelLabel/NameLabel"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 50.0
+offset_right = 172.0
+offset_bottom = 143.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "???
+"
+
+[node name="RarityLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/SardinelLabel"]
+layout_mode = 0
+offset_left = 499.0
+offset_top = 13.0
+offset_right = 745.0
+offset_bottom = 115.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Występowanie:
+
+"
+clip_text = true
+
+[node name="FishRarityLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/SardinelLabel/RarityLabel"]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 50.0
+offset_right = 280.0
+offset_bottom = 152.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Pospolite
+"
+clip_text = true
+
+[node name="CaughtLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/SardinelLabel"]
+layout_mode = 0
+offset_left = 821.0
+offset_top = 18.0
+offset_right = 1049.0
+offset_bottom = 111.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Złownionych:
+"
+
+[node name="FishCaughtLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/SardinelLabel/CaughtLabel"]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 53.0
+offset_right = 120.0
+offset_bottom = 120.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "0"
+
+[node name="BielonaLabel" type="ColorRect" parent="Bestiary/Scroll/BestiaryContainer"]
+custom_minimum_size = Vector2(0, 130)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.16, 0.16, 0.16, 1)
+
+[node name="FishTexture" type="TextureRect" parent="Bestiary/Scroll/BestiaryContainer/BielonaLabel"]
+modulate = Color(0, 0, 0, 1)
+texture_filter = 1
+layout_mode = 0
+offset_left = 42.0
+offset_top = 2.0
+offset_right = 176.0
+offset_bottom = 128.0
+mouse_filter = 2
+texture = ExtResource("10_x0ka3")
+
+[node name="NameLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/BielonaLabel"]
+layout_mode = 0
+offset_left = 251.0
+offset_top = 13.0
+offset_right = 393.0
+offset_bottom = 59.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Nazwa:"
+
+[node name="FishNameLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/BielonaLabel/NameLabel"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 50.0
+offset_right = 172.0
+offset_bottom = 143.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "???
+"
+
+[node name="RarityLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/BielonaLabel"]
+layout_mode = 0
+offset_left = 499.0
+offset_top = 13.0
+offset_right = 745.0
+offset_bottom = 115.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Występowanie:
+
+"
+clip_text = true
+
+[node name="FishRarityLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/BielonaLabel/RarityLabel"]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 50.0
+offset_right = 280.0
+offset_bottom = 152.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Rzadkie
+"
+clip_text = true
+
+[node name="CaughtLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/BielonaLabel"]
+layout_mode = 0
+offset_left = 821.0
+offset_top = 18.0
+offset_right = 1049.0
+offset_bottom = 111.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Złownionych:
+"
+
+[node name="FishCaughtLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/BielonaLabel/CaughtLabel"]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 53.0
+offset_right = 120.0
+offset_bottom = 120.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "0"
+
+[node name="SumLabel" type="ColorRect" parent="Bestiary/Scroll/BestiaryContainer"]
+custom_minimum_size = Vector2(0, 130)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.16, 0.16, 0.16, 1)
+
+[node name="FishTexture" type="TextureRect" parent="Bestiary/Scroll/BestiaryContainer/SumLabel"]
+modulate = Color(0, 0, 0, 1)
+texture_filter = 1
+layout_mode = 0
+offset_left = 42.0
+offset_top = 2.0
+offset_right = 176.0
+offset_bottom = 128.0
+mouse_filter = 2
+texture = ExtResource("10_ir8iy")
+
+[node name="NameLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/SumLabel"]
+layout_mode = 0
+offset_left = 251.0
+offset_top = 13.0
+offset_right = 393.0
+offset_bottom = 59.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Nazwa:"
+
+[node name="FishNameLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/SumLabel/NameLabel"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 50.0
+offset_right = 172.0
+offset_bottom = 143.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "???
+"
+
+[node name="RarityLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/SumLabel"]
+layout_mode = 0
+offset_left = 499.0
+offset_top = 13.0
+offset_right = 745.0
+offset_bottom = 115.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Występowanie:
+
+"
+clip_text = true
+
+[node name="FishRarityLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/SumLabel/RarityLabel"]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 50.0
+offset_right = 280.0
+offset_bottom = 152.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Rzadkie
+"
+clip_text = true
+
+[node name="CaughtLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/SumLabel"]
+layout_mode = 0
+offset_left = 821.0
+offset_top = 18.0
+offset_right = 1049.0
+offset_bottom = 111.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Złownionych:
+"
+
+[node name="FishCaughtLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/SumLabel/CaughtLabel"]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 53.0
+offset_right = 120.0
+offset_bottom = 120.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "0"
+
+[node name="CarpLabel" type="ColorRect" parent="Bestiary/Scroll/BestiaryContainer"]
+custom_minimum_size = Vector2(0, 130)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.16, 0.16, 0.16, 1)
+
+[node name="FishTexture" type="TextureRect" parent="Bestiary/Scroll/BestiaryContainer/CarpLabel"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 42.0
+offset_top = 2.0
+offset_right = 176.0
+offset_bottom = 128.0
+mouse_filter = 2
+texture = ExtResource("12_0h7mo")
+
+[node name="NameLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/CarpLabel"]
+layout_mode = 0
+offset_left = 251.0
+offset_top = 13.0
+offset_right = 393.0
+offset_bottom = 59.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Nazwa:"
+
+[node name="FishNameLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/CarpLabel/NameLabel"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 50.0
+offset_right = 172.0
+offset_bottom = 143.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "???
+"
+
+[node name="RarityLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/CarpLabel"]
+layout_mode = 0
+offset_left = 499.0
+offset_top = 13.0
+offset_right = 745.0
+offset_bottom = 115.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Występowanie:
+
+"
+clip_text = true
+
+[node name="FishRarityLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/CarpLabel/RarityLabel"]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 50.0
+offset_right = 280.0
+offset_bottom = 152.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Wyjątkowe
+"
+clip_text = true
+
+[node name="CaughtLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/CarpLabel"]
+layout_mode = 0
+offset_left = 821.0
+offset_top = 18.0
+offset_right = 1049.0
+offset_bottom = 111.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Złownionych:
+"
+
+[node name="FishCaughtLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/CarpLabel/CaughtLabel"]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 53.0
+offset_right = 120.0
+offset_bottom = 120.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "0"
+
+[node name="ShrimpLabel" type="ColorRect" parent="Bestiary/Scroll/BestiaryContainer"]
+custom_minimum_size = Vector2(0, 130)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.16, 0.16, 0.16, 1)
+
+[node name="FishTexture" type="TextureRect" parent="Bestiary/Scroll/BestiaryContainer/ShrimpLabel"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 42.0
+offset_top = 2.0
+offset_right = 176.0
+offset_bottom = 128.0
+mouse_filter = 2
+texture = ExtResource("13_nr8wp")
+
+[node name="NameLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/ShrimpLabel"]
+layout_mode = 0
+offset_left = 251.0
+offset_top = 13.0
+offset_right = 393.0
+offset_bottom = 59.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Nazwa:"
+
+[node name="FishNameLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/ShrimpLabel/NameLabel"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 50.0
+offset_right = 172.0
+offset_bottom = 143.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "???
+"
+
+[node name="RarityLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/ShrimpLabel"]
+layout_mode = 0
+offset_left = 499.0
+offset_top = 13.0
+offset_right = 745.0
+offset_bottom = 115.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Występowanie:
+
+"
+clip_text = true
+
+[node name="FishRarityLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/ShrimpLabel/RarityLabel"]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 50.0
+offset_right = 280.0
+offset_bottom = 152.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Wyjątkowe
+"
+clip_text = true
+
+[node name="CaughtLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/ShrimpLabel"]
+layout_mode = 0
+offset_left = 821.0
+offset_top = 18.0
+offset_right = 1049.0
+offset_bottom = 111.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Złownionych:
+"
+
+[node name="FishCaughtLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/ShrimpLabel/CaughtLabel"]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 53.0
+offset_right = 120.0
+offset_bottom = 120.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "0"
+
+[node name="SharkLabel" type="ColorRect" parent="Bestiary/Scroll/BestiaryContainer"]
+custom_minimum_size = Vector2(0, 130)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.16, 0.16, 0.16, 1)
+
+[node name="FishTexture" type="TextureRect" parent="Bestiary/Scroll/BestiaryContainer/SharkLabel"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 42.0
+offset_top = 2.0
+offset_right = 176.0
+offset_bottom = 128.0
+mouse_filter = 2
+texture = ExtResource("14_nr8wp")
+
+[node name="NameLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/SharkLabel"]
+layout_mode = 0
+offset_left = 251.0
+offset_top = 13.0
+offset_right = 393.0
+offset_bottom = 59.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Nazwa:"
+
+[node name="FishNameLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/SharkLabel/NameLabel"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 50.0
+offset_right = 172.0
+offset_bottom = 143.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "???
+"
+
+[node name="RarityLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/SharkLabel"]
+layout_mode = 0
+offset_left = 499.0
+offset_top = 13.0
+offset_right = 745.0
+offset_bottom = 115.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Występowanie:
+
+"
+clip_text = true
+
+[node name="FishRarityLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/SharkLabel/RarityLabel"]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 50.0
+offset_right = 280.0
+offset_bottom = 152.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Legendarne"
+clip_text = true
+
+[node name="CaughtLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/SharkLabel"]
+layout_mode = 0
+offset_left = 821.0
+offset_top = 18.0
+offset_right = 1049.0
+offset_bottom = 111.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "Złownionych:
+"
+
+[node name="FishCaughtLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/SharkLabel/CaughtLabel"]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 53.0
+offset_right = 120.0
+offset_bottom = 120.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 32
+text = "0"
+
+[node name="ExitButton" type="Button" parent="Bestiary"]
+offset_left = 986.0
+offset_top = 11.0
+offset_right = 1141.0
+offset_bottom = 68.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 23
+text = "Zamknij"
+
+[node name="EQ" type="CanvasLayer" parent="."]
+visible = false
+script = ExtResource("17_k73cj")
+
+[node name="EqBackground" type="ColorRect" parent="EQ"]
+offset_right = 1152.0
+offset_bottom = 647.0
+color = Color(0.65, 0.5369, 0.41599998, 1)
+
+[node name="EqLabel" type="Label" parent="EQ"]
+anchors_preset = -1
+anchor_left = 0.45833334
+anchor_top = 0.032407407
+anchor_right = 0.5616319
+anchor_bottom = 0.086419754
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 34
+text = "Plecak"
+metadata/_edit_use_anchors_ = true
+
+[node name="ItemContainer" type="GridContainer" parent="EQ"]
+anchors_preset = -1
+anchor_left = 0.022569444
+anchor_top = 0.12345679
+anchor_right = 0.9817708
+anchor_bottom = 0.9675926
+size_flags_stretch_ratio = 0.0
+columns = 3
+metadata/_edit_use_anchors_ = true
+
+[node name="Item" type="ColorRect" parent="EQ/ItemContainer"]
+custom_minimum_size = Vector2(200, 300)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+color = Color(0.21230498, 0.2123048, 0.21230483, 1)
+
+[node name="Name" type="Label" parent="EQ/ItemContainer/Item"]
+layout_mode = 0
+anchor_left = 0.10928962
+anchor_top = 0.34734917
+anchor_right = 0.89071035
+anchor_bottom = 0.42047533
+offset_left = -2.2888184e-05
+offset_right = -3.0517578e-05
+offset_bottom = -1.5258789e-05
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 23
+text = "???"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="ItemTexture" type="TextureRect" parent="EQ/ItemContainer/Item"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.10928962
+anchor_top = 0.038391225
+anchor_right = 0.89071035
+anchor_bottom = 0.3345521
+texture = ExtResource("17_flf07")
+stretch_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Description" type="Label" parent="EQ/ItemContainer/Item"]
+layout_mode = 0
+anchor_left = 0.10928962
+anchor_top = 0.43875685
+anchor_right = 0.89071035
+anchor_bottom = 0.95063984
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 24
+text = "Świat skrywa przed tobą tajemnice "
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Item2" type="ColorRect" parent="EQ/ItemContainer"]
+custom_minimum_size = Vector2(200, 300)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+color = Color(0.21230498, 0.2123048, 0.21230483, 1)
+
+[node name="Name" type="Label" parent="EQ/ItemContainer/Item2"]
+layout_mode = 0
+anchor_left = 0.10928962
+anchor_top = 0.34734917
+anchor_right = 0.89071035
+anchor_bottom = 0.42047533
+offset_left = -2.2888184e-05
+offset_right = -3.0517578e-05
+offset_bottom = -1.5258789e-05
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 23
+text = "???"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="ItemTexture" type="TextureRect" parent="EQ/ItemContainer/Item2"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.10928962
+anchor_top = 0.038391225
+anchor_right = 0.89071035
+anchor_bottom = 0.3345521
+texture = ExtResource("17_flf07")
+stretch_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Description" type="Label" parent="EQ/ItemContainer/Item2"]
+layout_mode = 0
+anchor_left = 0.10928962
+anchor_top = 0.43875685
+anchor_right = 0.89071035
+anchor_bottom = 0.95063984
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 24
+text = "Świat skrywa przed tobą tajemnice "
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Item3" type="ColorRect" parent="EQ/ItemContainer"]
+custom_minimum_size = Vector2(200, 300)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+color = Color(0.21230498, 0.2123048, 0.21230483, 1)
+
+[node name="Name" type="Label" parent="EQ/ItemContainer/Item3"]
+layout_mode = 0
+anchor_left = 0.10928962
+anchor_top = 0.34734917
+anchor_right = 0.89071035
+anchor_bottom = 0.42047533
+offset_left = -2.2888184e-05
+offset_right = -3.0517578e-05
+offset_bottom = -1.5258789e-05
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 23
+text = "???"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="ItemTexture" type="TextureRect" parent="EQ/ItemContainer/Item3"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.10928962
+anchor_top = 0.038391225
+anchor_right = 0.89071035
+anchor_bottom = 0.3345521
+texture = ExtResource("17_flf07")
+stretch_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Description" type="Label" parent="EQ/ItemContainer/Item3"]
+layout_mode = 0
+anchor_left = 0.10928962
+anchor_top = 0.43875685
+anchor_right = 0.89071035
+anchor_bottom = 0.95063984
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 24
+text = "Świat skrywa przed tobą tajemnice "
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="ExitButton" type="Button" parent="EQ"]
+offset_left = 976.0
+offset_top = 11.0
+offset_right = 1131.0
+offset_bottom = 68.0
+theme_override_fonts/font = ExtResource("7_d21ai")
+theme_override_font_sizes/font_size = 23
+text = "Zamknij"
