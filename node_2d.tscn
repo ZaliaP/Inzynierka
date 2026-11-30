@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3 uid="uid://cjuseh3vq1kto"]
+[gd_scene load_steps=28 format=3 uid="uid://cjuseh3vq1kto"]
 
 [ext_resource type="Script" uid="uid://phsl350avi17" path="res://fishing_game.gd" id="1_wtcfe"]
 [ext_resource type="Texture2D" uid="uid://s2cdqbejygqw" path="res://art/sunset.png" id="2_epypp"]
@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://dnpv5sxcj0cr4" path="res://bestiary.gd" id="6_kdubu"]
 [ext_resource type="FontFile" uid="uid://c48u36iqegbmx" path="res://art/PeaberryBase.ttf" id="7_d21ai"]
 [ext_resource type="Texture2D" uid="uid://c2w6s7tm7imum" path="res://art/sardynki.png" id="8_4d7sh"]
+[ext_resource type="Script" uid="uid://2u4cfm8ftvng" path="res://items_effect.gd" id="9_rjqkl"]
 [ext_resource type="Texture2D" uid="uid://bk507qy2kqxg" path="res://art/sum.png" id="10_ir8iy"]
 [ext_resource type="Texture2D" uid="uid://dmwe1f4whwe5w" path="res://art/bielona.png" id="10_x0ka3"]
 [ext_resource type="Texture2D" uid="uid://uct6qq8e0mh2" path="res://art/carp.png" id="12_0h7mo"]
@@ -49,6 +50,7 @@ VScrollBar/styles/scroll_focus = SubResource("StyleBoxEmpty_4d7sh")
 script = ExtResource("1_wtcfe")
 
 [node name="Gamelayer" type="CanvasLayer" parent="."]
+script = ExtResource("9_rjqkl")
 
 [node name="Sunset" type="TextureRect" parent="Gamelayer"]
 anchors_preset = 15
@@ -204,6 +206,17 @@ offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
+
+[node name="ItemsEffect" type="CanvasLayer" parent="."]
+script = ExtResource("9_rjqkl")
+
+[node name="item1" type="TextureRect" parent="ItemsEffect"]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="item2" type="TextureRect" parent="ItemsEffect"]
+offset_right = 40.0
+offset_bottom = 40.0
 
 [node name="UI" type="CanvasLayer" parent="."]
 

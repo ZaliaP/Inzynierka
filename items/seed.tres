@@ -7,6 +7,7 @@
 script = ExtResource("1_vi7yq")
 chance = 0.5
 texture = ExtResource("2_vas8u")
+efect = ExtResource("2_vas8u")
 description = "SAADZONKA"
 name = "Sadzonka"
 id = "1"

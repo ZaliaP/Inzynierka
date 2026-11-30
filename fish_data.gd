@@ -52,9 +52,21 @@ var items : Array[itemRes] = [
 	preload("res://items/seed.tres"),
 	preload("res://items/worm.tres")
 	]
+
+var pull_items : Array[itemRes] = [
+	preload("res://items/seed.tres"),
+	preload("res://items/worm.tres")
+]
 	
 func _find_item_from_id (item_id : String) -> itemRes:
 	for i in range(items.size()):
 		if items[i].id == item_id:
 			return items[i]
 	return
+
+func _new_item_pull() -> void:
+	for i in range(items.size()):
+		if SaveProgress.items.has(items[i].id):
+			pull_items.erase(items[i])
+	
+	print(pull_items)

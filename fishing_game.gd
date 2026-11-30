@@ -22,12 +22,14 @@ var current_state: State = State.IDLE
 @onready var bestiary: CanvasLayer = $Bestiary
 @onready var eq: CanvasLayer = $EQ
 
+#@export var update_effect: CanvasLayer
 var tween_qte: Tween
 var animation_bob: Tween
 var _active = false
 var rep
 var item_chance: float = 0.5
 var co_wypadlo: int
+var total_item: float = 0
 
 const FISH_NUMBER: int = 10
 
@@ -52,7 +54,7 @@ func _ready() -> void:
 	_set_state(State.IDLE)
 	_update_catch_label()
 	_update_eq_button()
-	
+	FishData._new_item_pull()
 	
 func _open_bestiary() -> void:
 	bestiary._open()
@@ -159,17 +161,22 @@ func _set_hook() -> void:
 	hook_timer.stop()
 	#losowanie czy przedmiot czy ryba
 	if SaveProgress._all_fish() >= FISH_NUMBER:
-		var total: float = 0
+		print(" ")
+		print(total_item)
 		for i in range(FishData.items.size()):
-			total += FishData.items[i].chance
-		var roll: int = randi_range(0, 4)
+			total_item += FishData.items[i].chance
+		var roll: int = randi_range(0, 100)
 		print("Roll %d" % roll)
-		print(total)
-		if total > roll:
+		print(total_item)
+		if total_item > roll:
 			FishData.current_fish_time = randf_range(4.0, 7.0)
 			FishData.current_fish_rep = randi_range(1, 4)
 			co_wypadlo = 2
-			_pick_item()
+			if !FishData.pull_items.is_empty():
+				_pick_item()
+			else:
+				co_wypadlo = 1
+				_pick_fish()
 		else: 
 			co_wypadlo = 1
 			_pick_fish()
@@ -270,6 +277,8 @@ func _success() -> void:
 		
 		var i = FishData.fish_name.find(FishData.current_fish, 0)
 		FishData.caught_count[i] += 1
+		if FishData.current_fish == "Sardynki" and SaveProgress._all_fish() >= FISH_NUMBER:
+			total_item += 2
 		
 		SaveProgress._add_fish(fish)
 		
@@ -296,9 +305,11 @@ func _success() -> void:
 		#FishData.caught_count[i] += 1
 		
 		SaveProgress._add_item(FishData.current_item_id)
-		
+		total_item = 0
+		$ItemsEffect._refresh_effects()
 		_update_catch_label()
 		_update_eq_button()
+		FishData._new_item_pull()
 		await get_tree().create_timer(1.0).timeout
 		fish_texture.texture = null
 		_set_state(State.IDLE)
@@ -351,10 +362,10 @@ func _pick_item() -> void:
 	var roll: float = fmod(randf(), total)
 	
 	var cumulative: float = 0.0
-	for i in range(FishData.items.size()):
-		cumulative += FishData.items[i].chance
+	for i in range(FishData.pull_items.size()):
+		cumulative += FishData.pull_items[i].chance
 		if roll < cumulative:
-			FishData.current_item = FishData.items[i].name
-			FishData.current_item_id = FishData.items[i].id
-			FishData.current_item_texture = FishData.items[i].texture
+			FishData.current_item = FishData.pull_items[i].name
+			FishData.current_item_id = FishData.pull_items[i].id
+			FishData.current_item_texture = FishData.pull_items[i].texture
 			return
