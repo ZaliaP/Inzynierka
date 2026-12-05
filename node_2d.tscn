@@ -408,7 +408,7 @@ offset_right = 1049.0
 offset_bottom = 111.0
 theme_override_fonts/font = ExtResource("7_d21ai")
 theme_override_font_sizes/font_size = 32
-text = "Złownionych:
+text = "Złowionych:
 "
 
 [node name="FishCaughtLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/SardinelLabel/CaughtLabel"]
@@ -492,7 +492,7 @@ offset_right = 1049.0
 offset_bottom = 111.0
 theme_override_fonts/font = ExtResource("7_d21ai")
 theme_override_font_sizes/font_size = 32
-text = "Złownionych:
+text = "Złowionych:
 "
 
 [node name="FishCaughtLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/BielonaLabel/CaughtLabel"]
@@ -576,7 +576,7 @@ offset_right = 1049.0
 offset_bottom = 111.0
 theme_override_fonts/font = ExtResource("7_d21ai")
 theme_override_font_sizes/font_size = 32
-text = "Złownionych:
+text = "Złowionych:
 "
 
 [node name="FishCaughtLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/SumLabel/CaughtLabel"]
@@ -659,7 +659,7 @@ offset_right = 1049.0
 offset_bottom = 111.0
 theme_override_fonts/font = ExtResource("7_d21ai")
 theme_override_font_sizes/font_size = 32
-text = "Złownionych:
+text = "Złowionych:
 "
 
 [node name="FishCaughtLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/CarpLabel/CaughtLabel"]
@@ -742,7 +742,7 @@ offset_right = 1049.0
 offset_bottom = 111.0
 theme_override_fonts/font = ExtResource("7_d21ai")
 theme_override_font_sizes/font_size = 32
-text = "Złownionych:
+text = "Złowionych:
 "
 
 [node name="FishCaughtLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/ShrimpLabel/CaughtLabel"]
@@ -824,7 +824,7 @@ offset_right = 1049.0
 offset_bottom = 111.0
 theme_override_fonts/font = ExtResource("7_d21ai")
 theme_override_font_sizes/font_size = 32
-text = "Złownionych:
+text = "Złowionych:
 "
 
 [node name="FishCaughtLabel" type="Label" parent="Bestiary/Scroll/BestiaryContainer/SharkLabel/CaughtLabel"]

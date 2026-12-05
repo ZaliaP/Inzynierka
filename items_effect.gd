@@ -9,4 +9,4 @@ func _refresh_effects() -> void:
 			var item : itemRes = FishData._find_item_from_id(FishData.items[i].id)
 			if item == null:
 				return
-			$"../ItemsEffect".get_child(i).texture = item.efect
+			$"../ItemsEffect".get_child(i).texture = item.effect

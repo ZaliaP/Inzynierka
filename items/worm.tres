@@ -7,7 +7,7 @@
 script = ExtResource("1_fgn0s")
 chance = 2.0
 texture = ExtResource("2_s8i2b")
-description = "ROOOBAK"
+description = "ROBAK"
 name = "Robak"
 id = "2"
 metadata/_custom_type_script = "uid://cr1guot73fdca"

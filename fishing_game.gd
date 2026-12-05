@@ -1,7 +1,7 @@
 extends Node2D
 
 #stany gry
-enum State {IDLE, CASTING, WAITING, BITTING, REELING, SUCCESS, FAIL}
+enum State {IDLE, CASTING, WAITING, BITING, REELING, SUCCESS, FAIL}
 var current_state: State = State.IDLE
 
 
@@ -17,7 +17,7 @@ var current_state: State = State.IDLE
 @onready var hook_timer: Timer = $HookTimer
 @onready var quick_time_event: TextureProgressBar = $Gamelayer/CatchBar/Qte
 @onready var fish_texture: TextureRect = $UI/FishTexture
-@onready var button_bestiray: Button = $UI/OpenBestiary
+@onready var button_bestiary: Button = $UI/OpenBestiary
 @onready var button_eq: Button = $UI/OpenEQ
 @onready var bestiary: CanvasLayer = $Bestiary
 @onready var eq: CanvasLayer = $EQ
@@ -44,7 +44,7 @@ func _update_eq_button() -> void:
 
 #logika gry
 func _ready() -> void:
-	button_bestiray.pressed.connect(_open_bestiary)
+	button_bestiary.pressed.connect(_open_bestiary)
 	button_eq.pressed.connect(_open_eq)
 	
 	catch_bar.visible = false
@@ -102,7 +102,7 @@ func _set_state(new_state: State) -> void:
 			FishData.HOOK_WATER_X = randf_range(250.0, 400.0)
 		#State.CASTING:
 			#status_label.text = "Waiting for a bite..."
-		State.BITTING:
+		State.BITING:
 			if animation_bob:
 				animation_bob.kill()
 				animation_bob = null
@@ -131,7 +131,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		match current_state:
 			State.IDLE:
 				_cast()
-			State.BITTING:
+			State.BITING:
 				_set_hook()
 			State.REELING:
 				if event.is_action_pressed("akcja") and _active:
@@ -202,7 +202,7 @@ func _on_bite_timer_timeout() -> void:
 	if randf() < FishData.NO_BITE_CHANCE:
 		_no_bite()
 		return
-	_set_state(State.BITTING)
+	_set_state(State.BITING)
 	hook_timer.wait_time = randf_range(1.5, 2.5)
 	hook_timer.start()
 	

@@ -1,9 +1,9 @@
 extends CanvasLayer
-@onready var button_exit_bestiray: Button = $ExitButton
+@onready var button_exit_bestiary: Button = $ExitButton
 
 func _ready() -> void:
 	visibility_changed.connect(_on_visibility_changed) #uważać na to, żeby dobrą funckję podpiąć do stygnału, bo to SYGNAŁ
-	button_exit_bestiray.pressed.connect(_close)
+	button_exit_bestiary.pressed.connect(_close)
 
 func _open() -> void:
 	visible = true
